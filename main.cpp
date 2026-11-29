@@ -7,14 +7,28 @@
 */
 
 #include <type_traits>
+#include <cstring>
 
 template <typename object>
 bool isValid(const char* input,const vector<object*> &valid, object* &output){
-  if(is_same_v<object,char>){
-    // check if char arrays are the same
+  bool returnValue = false;
+  if constexpr(is_same_v<object,char>){
+    // check if char arrays is valid
+    for (auto it = valid.begin(); it != valid.end(); it++){
+      if(strcmp(*it,input) == 0){
+	returnValue = true;
+	output = *it;
+      }
+    }
   } else {
-    // check if object.name == input
+    for (auto it = valid.begin(); it != valid.end(); it++){
+      if(strcmp((*it)->name,input) == 0){
+	returnValue = true;
+	output = *it;
+      }
+    }
   }
+  return returnValue;
 }
 
 // function to get two word commands
