@@ -8,9 +8,13 @@
 
 #include <type_traits>
 #include <cstring>
+#include <cctype>
 #include "Command.h"
+#include <iostream>
 
-template <typename object>;
+using namespace std;
+
+ios::sync_with_stdio(false);
 
 // function to remove whitespace/punctuation from a carray and make it uppercase
 void strip(char (&input)[81]){
@@ -34,6 +38,7 @@ void strip(char (&input)[81]){
   strcpy(input,temp);
 }
 
+template <typename object>
 bool isValid(const char* input,const vector<object*> &valid, object* &output){
   bool returnValue = false;
   if constexpr(is_same_v<object,char>){
@@ -59,6 +64,7 @@ bool isValid(const char* input,const vector<object*> &valid, object* &output){
 // take in 2 carrays and vector of command pointers commands
 void getCommand(Command* &command, char* &direction, Item* &item, Interaction* &interaction,  const vector<Command*> &commands, const vector<char*> &directions, const vector<Item*> &items, const vector<Interaction*> &interactions){
   bool noCommand = true;
+  bool whitespaceCleared = false;
   char prompt[24] = "What do you want to do?";
   char what[7] = " What?";
   char invalid[34] = " is not a valid command/parameter";
@@ -70,22 +76,26 @@ void getCommand(Command* &command, char* &direction, Item* &item, Interaction* &
     direction = nullptr;
     item = nullptr;
     interaction = nullptr;
+
+    whitespaceCleared = false;
     
     cout << prompt << endl;
     cin >> first;
     strip(first);
-    cin >> ws;
-    if ((cin.peek() != EOF) and (isValid(first,commands,command))){
+
+    while()
+    
+    if ((cin.rdbuf()->in_avail != 0) and (isValid(first,commands,command))){
       cin >> second;
-      second.strip();
+      strip(second);
       cin.ignore(99999,'\n');
       if (command->singleWord()){
 	noCommand = false;
       } else {
 	// 1 is normal char (direction), 2 is item, 3 is interaction
-	switch (command.returnParameterType()){
+	switch (command->returnParameterType()){
 	case 1:
-	  if (isValid(second, directions, directions)){
+	  if (isValid(second, directions, direction)){
 	    noCommand = false;
 	  } else {
 	    cout << second << invalid << endl;
@@ -113,7 +123,7 @@ void getCommand(Command* &command, char* &direction, Item* &item, Interaction* &
       } else {
 	cout << first << what << endl;
       }
-    } else if (cin.peek() != EOF){
+    } else if (cin.rdbuf()->in_avail() != 0){
       cout << first << invalid << endl;
       cin.ignore(99999,'\n');
     } else {
