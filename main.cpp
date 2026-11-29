@@ -9,7 +9,8 @@
 #include <type_traits>
 #include <cstring>
 
-template <typename object>
+template <typename object>;
+
 bool isValid(const char* input,const vector<object*> &valid, object* &output){
   bool returnValue = false;
   if constexpr(is_same_v<object,char>){
@@ -33,6 +34,15 @@ bool isValid(const char* input,const vector<object*> &valid, object* &output){
 
 // function to get two word commands
 // take in 2 carrays and vector of command pointers commands
+void getCommand(){
+  bool noCommand = true;
+  char prompt[24] = "What do you want to do?";
+  char what[7] = " What?";
+  char invalid[25] = " is not a valid command.";
+  while(noCommand){
+    cout << 
+  }
+}
   // use cin << twice, check first tho
     // cin >> first;
     // cin >> ws;
