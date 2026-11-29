@@ -144,20 +144,8 @@ void getCommand(Command* &command, char* &direction, Item* &item, Interaction* &
     }
   }
 }
-  // use cin << twice, check first tho
-    // cin >> first;
-    // cin >> ws;
-   // command* commandtype = nullptr
-    //if (cin.peek() != EOF and first isvalid(first,commands,commandtype))
-      // cin >> second
-      // if second isvalid()
-          // return 
-    // else :
-      // if first is valid command
-          // cout << first << " what?"
-      // else:
-          // cout << first << is not a valid command
-    
+
+
 
 // set up all rooms and their dialogue before main loop
 
