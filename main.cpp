@@ -8,6 +8,7 @@
 
 #include <type_traits>
 #include <cstring>
+#include "Command.h"
 
 template <typename object>;
 
@@ -34,13 +35,20 @@ bool isValid(const char* input,const vector<object*> &valid, object* &output){
 
 // function to get two word commands
 // take in 2 carrays and vector of command pointers commands
-void getCommand(){
+void getCommand(char first[81],char second[81], const vector<Command*> &commands, const vector<char*> &directions, const vector<Item*> &items, const vector<Interaction*> &interactions){
   bool noCommand = true;
   char prompt[24] = "What do you want to do?";
   char what[7] = " What?";
   char invalid[25] = " is not a valid command.";
+  Command* command = nullptr;
   while(noCommand){
-    cout << 
+    cout << prompt << endl;
+    cin >> first;
+    cin >> ws;
+    if ((cin.peek() != EOF) and first isValid(first,commands,command)){
+      cin >> second;
+      // check what 
+    }
   }
 }
   // use cin << twice, check first tho
@@ -63,6 +71,7 @@ void getCommand(){
 // define valid commands
 
 // main loop
+  //update commands based on room
 
   // list exits
 
