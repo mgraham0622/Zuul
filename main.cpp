@@ -63,7 +63,7 @@ bool isValid(const char* input,const vector<object*> &valid, object* &output){
 
 // function to get two word commands
 // take in 2 carrays and vector of command pointers commands
-void getCommand(Command* &command, char* &direction, Item* &item, Interaction* &interaction,  const vector<Command*> &commands, const vector<char*> &directions, const vector<Item*> &items, const vector<Interaction*> &interactions){
+void getCommand(Command* &command, char* &direction, Item* &item, Interaction* &interaction, Item* &inventoryItem,  const vector<Command*> &commands, const vector<char*> &directions, const vector<Item*> &items, const vector<Interaction*> &interactions, const vector<Item*> &inventory){
   bool noCommand = true;
   bool whitespaceCleared = false;
   char prompt[24] = "What do you want to do?";
@@ -102,33 +102,39 @@ void getCommand(Command* &command, char* &direction, Item* &item, Interaction* &
       cin >> second;
       strip(second);
       cin.ignore(99999,'\n');
-      if (command->singleWord()){
+      // 0 is takes nothing, 1 is normal char (direction), 2 is item, 3 is interaction, 4 is inventory item
+      switch (command->returnParameterType()){
+      case 0:
 	noCommand = false;
-      } else {
-	// 1 is normal char (direction), 2 is item, 3 is interaction
-	switch (command->returnParameterType()){
-	case 1:
-	  if (isValid(second, directions, direction)){
-	    noCommand = false;
-	  } else {
-	    cout << second << invalid << endl;
-	  }
-	  break;
-	case 2:
-	  if (isValid(second, items, item)){
-	    noCommand = false;
-	  } else {
-	    cout << second << invalid << endl;
-	  }
-	  break;
-	case 3:
-	  if (isValid(second, interactions, interaction)){
-	    noCommand = false;
-	  } else {
-	    cout << second << invalid << endl;
-	  }
-	  break;
+	break;
+      case 1:
+	if (isValid(second, directions, direction)){
+	  noCommand = false;
+	} else {
+	  cout << second << invalid << endl;
 	}
+	break;
+      case 2:
+	if (isValid(second, items, item)){
+	  noCommand = false;
+	} else {
+	  cout << second << invalid << endl;
+	}
+	break;
+      case 3:
+	if (isValid(second, interactions, interaction)){
+	  noCommand = false;
+	} else {
+	  cout << second << invalid << endl;
+	}
+	break;
+      case 4:
+	if (isValid(second, inventory, inventoryItem)){
+	  noCommand = false;
+	}else{
+	  cout << second << invalid << endl;
+	}
+	break;
       }
     } else if (isValid(first,commands,command)){
       if (command->singleWord()){
