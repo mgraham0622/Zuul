@@ -12,6 +12,28 @@
 
 template <typename object>;
 
+// function to remove whitespace/punctuation from a carray and make it uppercase
+void strip(char (&input)[81]){
+  // establishes variables used
+  char temp[81] = "";
+  int length;
+  char ch1;
+
+  // gets length of the input carray
+  length = strlen(input);
+
+  // goes through and capitalizes alphanumeric characters and adds them to output 
+  for(int i = 0; i<length; i++){
+    ch1 = input[i];
+    if(isalnum(ch1)){
+      ch1 = toupper(ch1);
+      strncat(temp,&ch1,1);
+    }
+  }
+  // sets input to the output
+  strcpy(input,temp);
+}
+
 bool isValid(const char* input,const vector<object*> &valid, object* &output){
   bool returnValue = false;
   if constexpr(is_same_v<object,char>){
@@ -35,19 +57,67 @@ bool isValid(const char* input,const vector<object*> &valid, object* &output){
 
 // function to get two word commands
 // take in 2 carrays and vector of command pointers commands
-void getCommand(char first[81],char second[81], const vector<Command*> &commands, const vector<char*> &directions, const vector<Item*> &items, const vector<Interaction*> &interactions){
+void getCommand(Command* &command, char* &direction, Item* &item, Interaction* &interaction,  const vector<Command*> &commands, const vector<char*> &directions, const vector<Item*> &items, const vector<Interaction*> &interactions){
   bool noCommand = true;
   char prompt[24] = "What do you want to do?";
   char what[7] = " What?";
-  char invalid[25] = " is not a valid command.";
-  Command* command = nullptr;
+  char invalid[34] = " is not a valid command/parameter";
+  char first[81];
+  char second[81];
   while(noCommand){
+    
+    command = nullptr;
+    direction = nullptr;
+    item = nullptr;
+    interaction = nullptr;
+    
     cout << prompt << endl;
     cin >> first;
+    strip(first);
     cin >> ws;
-    if ((cin.peek() != EOF) and first isValid(first,commands,command)){
+    if ((cin.peek() != EOF) and (isValid(first,commands,command))){
       cin >> second;
-      // check what 
+      second.strip();
+      cin.ignore(99999,'\n');
+      if (command->singleWord()){
+	noCommand = false;
+      } else {
+	// 1 is normal char (direction), 2 is item, 3 is interaction
+	switch (command.returnParameterType()){
+	case 1:
+	  if (isValid(second, directions, directions)){
+	    noCommand = false;
+	  } else {
+	    cout << second << invalid << endl;
+	  }
+	  break;
+	case 2:
+	  if (isValid(second, items, item)){
+	    noCommand = false;
+	  } else {
+	    cout << second << invalid << endl;
+	  }
+	  break;
+	case 3:
+	  if (isValid(second, interactions, interaction)){
+	    noCommand = false;
+	  } else {
+	    cout << second << invalid << endl;
+	  }
+	  break;
+	}
+      }
+    } else if (isValid(first,commands,command)){
+      if (command->singleWord()){
+	noCommand = false;
+      } else {
+	cout << first << what << endl;
+      }
+    } else if (cin.peek() != EOF){
+      cout << first << invalid << endl;
+      cin.ignore(99999,'\n');
+    } else {
+      cout << first << invalid << endl;
     }
   }
 }
