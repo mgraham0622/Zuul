@@ -10,6 +10,7 @@
 #include <cstring>
 #include <cctype>
 #include "Command.h"
+#include <vector>
 #include <iostream>
 
 using namespace std;
@@ -85,7 +86,7 @@ void getCommand(Command* &command, char* &direction, Item* &item, Interaction* &
     strip(first);
 
     while(!whitespaceCleared){
-      if(cin.rdbuf()->in_avail != 0){
+      if(cin.rdbuf()->in_avail() != 0){
 	ch1 = cin.peek();
 	if(isspace(ch1)){
 	  cin.get();
@@ -97,7 +98,7 @@ void getCommand(Command* &command, char* &direction, Item* &item, Interaction* &
       }
     }
     
-    if ((cin.rdbuf()->in_avail != 0) and (isValid(first,commands,command))){
+    if ((cin.rdbuf()->in_avail() != 0) and (isValid(first,commands,command))){
       cin >> second;
       strip(second);
       cin.ignore(99999,'\n');
