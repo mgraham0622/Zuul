@@ -70,6 +70,7 @@ void getCommand(Command* &command, char* &direction, Item* &item, Interaction* &
   char invalid[34] = " is not a valid command/parameter";
   char first[81];
   char second[81];
+  char ch1;
   while(noCommand){
     
     command = nullptr;
@@ -83,7 +84,18 @@ void getCommand(Command* &command, char* &direction, Item* &item, Interaction* &
     cin >> first;
     strip(first);
 
-    while()
+    while(!whitespaceCleared){
+      if(cin.rdbuf()->in_avail != 0){
+	ch1 = cin.peek();
+	if(isspace(ch1)){
+	  cin.get();
+	} else {
+	  whitespaceCleared = true;
+	}
+      } else {
+	whitespaceCleared = true;
+      }
+    }
     
     if ((cin.rdbuf()->in_avail != 0) and (isValid(first,commands,command))){
       cin >> second;
