@@ -73,7 +73,7 @@ bool vectorContains(const object* input,const vector<object*> &container){
     }
   } else {
     for (auto it = container.begin(); it != container.end(); it++){
-      if((**it) == *input){
+      if((*it) == input){
         returnValue = true;
       }
     }
@@ -200,15 +200,16 @@ int main(){
     // drop - takes inventory item, leaves as room item
 
 // main loop
-  //update commands/interactibles/items based on room
   //update exits
   validExits = {};
   for (auto it = (currentRoom->exits).begin(); it != (currentRoom->exits).end(); it++){
     validExits.push_back(it->first);
   }
+  //update commands/interactibles/items based on room
   validCommands = currentRoom->commands;
   validInteractibles = currentRoom->interactibles;
   validItems = currentRoom->items;
+  
   // list exits
 
   // list items
@@ -252,5 +253,7 @@ int main(){
 */
 // Interactible class needs:
 /*
+  constructor(char* name, char* description)
+  public .description (char*)
   public .name (char*)
 */
