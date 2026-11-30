@@ -60,6 +60,25 @@ bool isValid(const char* input,const vector<object*> &valid, object* &output){
   }
   return returnValue;
 }
+template <typename object>
+bool vectorContains(const object* input,const vector<object*> &container){
+  bool returnValue = false;
+  if constexpr(is_same_v<object,char>){
+    // check if type is char array/pointer
+    for (auto it = container.begin(); it != container.end(); it++){
+      if(strcmp(*it,input) == 0){
+        returnValue = true;
+      }
+    }
+  } else {
+    for (auto it = container.begin(); it != container.end(); it++){
+      if((**it) == *input){
+        returnValue = true;
+      }
+    }
+  }
+  return returnValue;
+}
 
 // function to get two word commands
 // take in 2 carrays and vector of command pointers commands
