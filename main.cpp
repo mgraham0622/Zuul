@@ -11,6 +11,7 @@
 #include <cctype>
 #include "Command.h"
 #include <vector>
+#include <map>
 #include <iostream>
 
 using namespace std;
@@ -171,7 +172,15 @@ void getCommand(Command* &command, char* &direction, Item* &item, Interaction* &
   }
 }
 
-
+int main(){
+  vector<char*> validExits = {};
+  vector<Item*> inventory = {};
+  vector<Item*> validItems = {};
+  vector<Interactible*> validInteractibles = {};
+  vector<Command*> validCommands = {};
+  // set to starting room after room definitions
+  Room* currentRoom = nullptr;
+  
 // define commands and add vectors of command pointers to rooms
 // set up all rooms and their dialogue before main loop
 // each room has item* vector and command* vector
@@ -191,8 +200,13 @@ void getCommand(Command* &command, char* &direction, Item* &item, Interaction* &
     // drop - takes inventory item, leaves as room item
 
 // main loop
-  //update commands based on room
-
+  //update commands/interactibles/items based on room
+  //update exits
+  validExits = {};
+  for (auto it = (currentRoom->exits).begin(); it != (currentRoom->exits).end(); it++){
+    validExits.push_back(it->first);
+  }
+  validCommands = currentRoom->commands
   // list exits
 
   // list items
@@ -202,3 +216,28 @@ void getCommand(Command* &command, char* &direction, Item* &item, Interaction* &
   // get commands
 
   // define what each command does
+}
+// Room class needs:
+/*
+  public .description char*
+  public .locked boolean flag
+  public .lockMessage char*
+  public .hasInspectable boolean flag
+  public .hasItem boolean flag
+  public .items item vector
+  public .exits map (char* key, Room* value)
+  public .interactibles Interactible* vector
+  public .commands Command vector
+*/
+// Item class needs:
+/*
+  public .name (char*)
+*/
+// Command class needs;
+/*
+  public .name (char*)
+*/
+// Interactible class needs:
+/*
+  public .name (char*)
+*/
