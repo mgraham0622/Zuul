@@ -158,7 +158,7 @@ void getCommand(Command* &command, char* &direction, Item* &item, Interaction* &
 	break;
       }
     } else if (isValid(first,commands,command)){
-      if (command->singleWord()){
+      if (command->returnParameterType() == 0){
 	noCommand = false;
       } else {
 	cout << first << what << endl;
@@ -189,7 +189,7 @@ int main(){
   //One Word Commands:
     //sleep - checks for certain room (triggers bad ending)
     //cut - checks for certain room and item (triggers good ending)
-    //help - prints objectove and valid commands
+    //help - prints objective and valid commands
     //quit - ends game
     //inventory - prints inventory items
     //unlock - checks for certain room and 4 items (triggers neutral ending)
@@ -206,7 +206,9 @@ int main(){
   for (auto it = (currentRoom->exits).begin(); it != (currentRoom->exits).end(); it++){
     validExits.push_back(it->first);
   }
-  validCommands = currentRoom->commands
+  validCommands = currentRoom->commands;
+  validInteractibles = currentRoom->interactibles;
+  validItems = currentRoom->items;
   // list exits
 
   // list items
@@ -219,23 +221,34 @@ int main(){
 }
 // Room class needs:
 /*
+  constructor(char* description)
   public .description char*
   public .locked boolean flag
   public .lockMessage char*
+  public .key Item*
   public .hasInspectable boolean flag
   public .hasItem boolean flag
   public .items item vector
   public .exits map (char* key, Room* value)
   public .interactibles Interactible* vector
   public .commands Command vector
+  .addItem(Item* item) method
+  .addInspectable(Imspectable* inspectable) method
+  .addExit(char* key, Room* value) method
+  .addCommand(Command* command) method
+  .lock(Item* key,char* lockMessage) method
 */
 // Item class needs:
 /*
+  constructor(char* name, char* description)
   public .name (char*)
+  public .description (char*)
 */
 // Command class needs;
 /*
-  public .name (char*)
+  constructor(char* name, int parameterType)
+  public .name (char*) (all caps)
+  .returnParameterType() method
 */
 // Interactible class needs:
 /*
