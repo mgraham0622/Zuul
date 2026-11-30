@@ -63,7 +63,7 @@ bool isValid(const char* input,const vector<object*> &valid, object* &output){
 
 // function to get two word commands
 // take in 2 carrays and vector of command pointers commands
-void getCommand(Command* &command, char* &direction, Item* &item, Interaction* &interaction, Item* &inventoryItem,  const vector<Command*> &commands, const vector<char*> &directions, const vector<Item*> &items, const vector<Interaction*> &interactions, const vector<Item*> &inventory){
+void getCommand(Command* &command, char* &direction, Item* &item, Interaction* &interaction, Item* &inventoryItem, const vector<Command*> &commands, const vector<char*> &directions, const vector<Item*> &items, const vector<Interaction*> &interactions, const vector<Item*> &inventory){
   bool noCommand = true;
   bool whitespaceCleared = false;
   char prompt[24] = "What do you want to do?";
@@ -78,6 +78,7 @@ void getCommand(Command* &command, char* &direction, Item* &item, Interaction* &
     direction = nullptr;
     item = nullptr;
     interaction = nullptr;
+    inventoryItem = nullptr;
 
     whitespaceCleared = false;
     
@@ -102,7 +103,7 @@ void getCommand(Command* &command, char* &direction, Item* &item, Interaction* &
       cin >> second;
       strip(second);
       cin.ignore(99999,'\n');
-      // 0 is takes nothing, 1 is normal char (direction), 2 is item, 3 is interaction, 4 is inventory item
+      // 0 is nothing, 1 is normal char (direction), 2 is item, 3 is interaction, 4 is inventory item
       switch (command->returnParameterType()){
       case 0:
 	noCommand = false;
@@ -152,10 +153,23 @@ void getCommand(Command* &command, char* &direction, Item* &item, Interaction* &
 }
 
 
-
+// define commands and add vectors of command pointers to rooms
 // set up all rooms and their dialogue before main loop
+// each room has item* vector and command* vector
 
 // define valid commands
+  //One Word Commands:
+    //sleep - checks for certain room (triggers bad ending)
+    //cut - checks for certain room and item (triggers good ending)
+    //help - prints objectove and valid commands
+    //quit - ends game
+    //inventory - prints inventory items
+    //unlock - checks for certain room and 4 items (triggers neutral ending)
+  // 2 word commands:
+    // go - takes direction - checks if room is unlocked, (if it is check for key and try to unlock/enter), moves into room
+    // inspect - takes inspectable
+    // grab - takes room item, turns to inventory item
+    // drop - takes inventory item, leaves as room item
 
 // main loop
   //update commands based on room
