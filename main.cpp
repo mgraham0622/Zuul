@@ -180,7 +180,19 @@ int main(){
   vector<Command*> validCommands = {};
   // set to starting room after room definitions
   Room* currentRoom = nullptr;
-  
+  bool running = true;
+  Command* command = nullptr;
+  Item* inventoryItem = nullptr;
+  Item* item = nullptr;
+  Interactible* interactible = nullptr;
+  char* exit = nullptr;
+
+  char youAre[9] = "You are ";
+  char exitsList[10] = "Exit(s): ";
+  char spacer[3] = ", ";
+  char itemList[10] = "Item(s): ";
+  char interactibleList[44] = "You feel like taking a closer look at the: "
+    
 // define commands and add vectors of command pointers to rooms
 // set up all rooms and their dialogue before main loop
 // each room has item* vector and command* vector
@@ -200,25 +212,56 @@ int main(){
     // drop - takes inventory item, leaves as room item
 
 // main loop
-  //update exits
-  validExits = {};
-  for (auto it = (currentRoom->exits).begin(); it != (currentRoom->exits).end(); it++){
-    validExits.push_back(it->first);
+  while running{
+    //update exits
+    validExits = {};
+    for (auto it = (currentRoom->exits).begin(); it != (currentRoom->exits).end(); it++){
+      validExits.push_back(it->first);
+    }
+    //update commands/interactibles/items based on room
+    validCommands = currentRoom->commands;
+    validInteractibles = currentRoom->interactibles;
+    validItems = currentRoom->items;
+    
+    cout << youAre << currentRoom->Description;
+    
+    // list exits
+    cout << exitsList;
+    for (auto it = validExits.begin(); it != validExits.end(); it++){
+      cout << *it;
+      if(it != validExits.end()){
+	cout << spacer;
+      }
+    }
+    cout << endl;
+    // list items
+    if (validItems.size() != 0){
+      cout << itemList;
+      for (auto it = validItems.begin(); it != validItems.end(); it++){
+	cout << *it;
+	if(it != validItems.end()){
+	  cout << spacer;
+	}
+      }
+      cout << endl;
+    }
+    // list inspectables
+    if (validInteractibles.size() != 0){
+      cout << interactibleList;
+      for (auto it = validInteractibles.begin(); it != validInteractibles.end(); it++){
+        cout << *it;
+        if(it != validInteractibles.end()){
+          cout << spacer;
+        }
+      }
+      cout << endl;
+    }
+
+    // get commands
+    getCommand(command,exit,item,interactible,inventoryItem,validCommands,validExits,validItems,validInteractibles,inventory){
+
+    // define what each command does
   }
-  //update commands/interactibles/items based on room
-  validCommands = currentRoom->commands;
-  validInteractibles = currentRoom->interactibles;
-  validItems = currentRoom->items;
-  
-  // list exits
-
-  // list items
-
-  // list inspectables
-
-  // get commands
-
-  // define what each command does
 }
 // Room class needs:
 /*
