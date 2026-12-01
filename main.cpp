@@ -217,9 +217,49 @@ int main(){
   Command* drop = new Command(command10Name,4);
 
 // set up all rooms and their dialogue before main loop
+  fwd_deck = new Room("on the forward deck of a ship");
+  prt_deck = new Room("on the port deck of a ship");
+  upper_hall = new Room("in a hall on the upper part of a ship");        
+  navigation = new Room("in a room filled with maps, there is a flashing screen in the center");        
+  captains_office = new Room("in a room with a desk, it appears to be the captains office");
+  control_room = new Room("in a room with a bunch of screens and dials, there is a steering wheel and a keypad in the center\nYou can attempt to unlock the controls");        
+  sbd_deck = new Room("on the starboard deck of a ship, there is a lifeboat hanging over the side");        
+  lifeboat = new Room("in a lifeboat on the starboard side of the ship, there is a rope holding it up" "\nYou can attempt to cut the rope");        
+  rear_deck = new Room("on the aft deck of a ship");        
+  lower_hall1 = new Room("in a long hall in the belly of a ship");        
+  mechanic_room = new Room("in a messy room with tools strewn about");
+  engine_access = new Room("in a small closet with a ladder leading down");
+  engine_room = new Room("in a cramped room with roaring engines");
+  freezer = new Room("in a cold room with meat hanging from the ceiling");
+  cargo_hold = new Room("in a large space with boxes lining the walls");        
+  lower_hall2 = new Room("in a long hall in the belly of a ship");
+  crew_room = new Room("in the room of someone who crewed the ship, there is a familiar and comfortable looking bed in the corner");
+  mess_hall = new Room("in a large room with many tables");        
+  kitchen = new Room("in a well-lit kitchen");        
+  pantry = new Room("in a fully-stocked pantry");        
+  lower_hall3 = new Room("in a long hall in the belly of a ship");        
+  chef_room = new Room("in a room with recipes pinned to the walls");
+  captains_quarters = new Room("in a tidy room with a captains hat on the bed");        
+  bathroom = new Room("in a small bathroom with things tossed everywhere");
 
+  char fwd[8] = "FORWARD";
+  char aft[4] = "AFT";
+  char prt[5] = "PORT";
+  char sbd[10] = "STARBOARD";
+  char up[3] = "UP";
+  char dwn[5] = "DOWN";
+  captains_office.exits = {{sbd,navigation}};
+  fwd_deck.exits = {{prt,prt_deck},{sbd,sbd_deck}};
+  prt_deck.exits = {{up,upper_hall},{aft,rear_deck},{fwd,fwd_deck}};
+  upper_hall.exits = 
+  
 // each room has item* vector and command* vector
-
+  cout << "Welcome to Trouble on the High Seas!" << endl;
+  cout << "You find yourself on an abandoned ship with no memory," << endl;
+  cout << "find a way to get to land." << endl;
+  cout << "Type 'help' if you need help." << endl;
+  cout << endl;
+  cout << currentRoom->description << endl;
 // main loop
   while running{
     //update exits
@@ -273,34 +313,55 @@ int main(){
     //One Word Commands:
     case 0:
     //sleep - checks for certain room (triggers bad ending)
+      if(commandPtr == sleep){
+	if (currentRoom == crew_room){
+	  
+	}
     //cut - checks for certain room and item (triggers good ending)
+      }else if(commandPtr = cut){
     //help - prints objective and valid commands
+      }else if(commandPtr = help){
     //quit - ends game
+      }else if(commandPtr = quit){
     //inventory - prints inventory items
+      }else if(commandPtr = unlock){
     //unlock - checks for certain room and 4 items (triggers neutral ending)
+      }
       break;
     // 2 word commands:
     case 1:
     // go - takes direction - checks if room is unlocked, (if it is check for key and try to unlock/enter), moves into room
+      if(commandPtr == go){
+	
+      }
       break;
     case 2:
     // grab - takes room item, turns to inventory item
+      if(commandPtr == grab){
+	
+      }
       break;
     case 3:
     // inspect - takes inspectable
+      if(commandPtr == inspect){
+	
+      }
       break;
     case 4:
     // drop - takes inventory item, leaves as room item
+      if (commandPtr == drop){
+	
+      }
       break;
     }
   }
 }
 // Room class needs:
 /*
-  constructor(char* description)
-  public .description char*
+  constructor(const char* description)
+  public .description const char*
   public .locked boolean flag
-  public .lockMessage char*
+  public .lockMessage const char*
   public .key Item*
   public .hasInspectable boolean flag
   public .hasItem boolean flag
@@ -316,19 +377,19 @@ int main(){
 */
 // Item class needs:
 /*
-  constructor(char* name, char* description)
+  constructor(const char* name,const char* description)
   public .name (char*)
   public .description (char*)
 */
 // Command class needs;
 /*
-  constructor(char* name, int parameterType)
-  public .name (char*) (all caps)
+  constructor(const char* name, int parameterType)
+  public .name (const char*) (all caps)
   .returnParameterType() method
 */
 // Interactible class needs:
 /*
-  constructor(char* name, char* description)
-  public .description (char*)
-  public .name (char*)
+  constructor(const char* name,const char* description)
+  public .description (const char*)
+  public .name (const char*)
 */
