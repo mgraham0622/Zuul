@@ -181,20 +181,43 @@ int main(){
   // set to starting room after room definitions
   Room* currentRoom = nullptr;
   bool running = true;
-  Command* command = nullptr;
-  Item* inventoryItem = nullptr;
-  Item* item = nullptr;
-  Interactible* interactible = nullptr;
-  char* exit = nullptr;
+  Command* commandPtr = nullptr;
+  Item* inventoryItemPtr = nullptr;
+  Item* itemPtr = nullptr;
+  Interactible* interactiblePtr = nullptr;
+  char* exitPtr = nullptr;
 
   char youAre[9] = "You are ";
   char exitsList[10] = "Exit(s): ";
   char spacer[3] = ", ";
   char itemList[10] = "Item(s): ";
-  char interactibleList[44] = "You feel like taking a closer look at the: "
-    
+  char interactibleList[44] = "You feel like taking a closer look at the: ";
+
 // define commands and add vectors of command pointers to rooms
+  char command1Name[10] = "SLEEP";
+  char command2Name[10] = "CUT";
+  char command3Name[10] = "HELP";
+  char command4Name[10] = "QUIT";
+  char command5Name[10] = "INVENTORY";
+  char command6Name[10] = "UNLOCK";
+  char command7Name[10] = "GO";
+  char command8Name[10] = "INSPECT";
+  char command9Name[10] = "GRAB";
+  char command10Name[10] = "DROP";
+
+  Command* sleep = new Command(command1Name,0);
+  Command* cut = new Command(command2Name,0);
+  Command* help = new Command(command3Name,0);
+  Command* quit = new Command(command4Name,0);
+  Command* inventory = new Command(command5Name,0);
+  Command* unlock = new Command(command6Name,0);
+  Command* go = new Command(command7Name,1);
+  Command* inspect = new Command(command8Name3);
+  Command* grab = new Command(command9Name,2);
+  Command* drop = new Command(command10Name,4);
+
 // set up all rooms and their dialogue before main loop
+
 // each room has item* vector and command* vector
 
 // define valid commands
@@ -258,9 +281,9 @@ int main(){
     }
 
     // get commands
-    getCommand(command,exit,item,interactible,inventoryItem,validCommands,validExits,validItems,validInteractibles,inventory){
-
+    getCommand(commandPtr,exitPtr,itemPtr,interactiblePtr,inventoryItemPtr,validCommands,validExits,validItems,validInteractibles,inventory);
     // define what each command does
+    
   }
 }
 // Room class needs:
