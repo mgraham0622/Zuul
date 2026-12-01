@@ -201,8 +201,8 @@ int main(){
   char command5Name[10] = "INVENTORY";
   char command6Name[10] = "UNLOCK";
   char command7Name[10] = "GO";
-  char command8Name[10] = "INSPECT";
-  char command9Name[10] = "GRAB";
+  char command8Name[10] = "GRAB";
+  char command9Name[10] = "INSPECT";
   char command10Name[10] = "DROP";
 
   Command* sleep = new Command(command1Name,0);
@@ -212,27 +212,13 @@ int main(){
   Command* inventory = new Command(command5Name,0);
   Command* unlock = new Command(command6Name,0);
   Command* go = new Command(command7Name,1);
-  Command* inspect = new Command(command8Name3);
-  Command* grab = new Command(command9Name,2);
+  Command* grab = new Command(command8Name,2);
+  Command* inspect = new Command(command9Name,3);
   Command* drop = new Command(command10Name,4);
 
 // set up all rooms and their dialogue before main loop
 
 // each room has item* vector and command* vector
-
-// define valid commands
-  //One Word Commands:
-    //sleep - checks for certain room (triggers bad ending)
-    //cut - checks for certain room and item (triggers good ending)
-    //help - prints objective and valid commands
-    //quit - ends game
-    //inventory - prints inventory items
-    //unlock - checks for certain room and 4 items (triggers neutral ending)
-  // 2 word commands:
-    // go - takes direction - checks if room is unlocked, (if it is check for key and try to unlock/enter), moves into room
-    // inspect - takes inspectable
-    // grab - takes room item, turns to inventory item
-    // drop - takes inventory item, leaves as room item
 
 // main loop
   while running{
@@ -283,7 +269,30 @@ int main(){
     // get commands
     getCommand(commandPtr,exitPtr,itemPtr,interactiblePtr,inventoryItemPtr,validCommands,validExits,validItems,validInteractibles,inventory);
     // define what each command does
-    
+    switch(commandPtr->returnParameterType()){
+    //One Word Commands:
+    case 0:
+    //sleep - checks for certain room (triggers bad ending)
+    //cut - checks for certain room and item (triggers good ending)
+    //help - prints objective and valid commands
+    //quit - ends game
+    //inventory - prints inventory items
+    //unlock - checks for certain room and 4 items (triggers neutral ending)
+      break;
+    // 2 word commands:
+    case 1:
+    // go - takes direction - checks if room is unlocked, (if it is check for key and try to unlock/enter), moves into room
+      break;
+    case 2:
+    // grab - takes room item, turns to inventory item
+      break;
+    case 3:
+    // inspect - takes inspectable
+      break;
+    case 4:
+    // drop - takes inventory item, leaves as room item
+      break;
+    }
   }
 }
 // Room class needs:
