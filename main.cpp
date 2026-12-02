@@ -187,6 +187,11 @@ int main(){
   Interactible* interactiblePtr = nullptr;
   char* exitPtr = nullptr;
 
+  bool frag1 = false;
+  bool frag2 = false;
+  bool frag3 = false;
+  bool frag4 = false;
+
   char youAre[9] = "You are ";
   char exitsList[10] = "Exit(s): ";
   char spacer[3] = ", ";
@@ -205,16 +210,16 @@ int main(){
   char command9Name[10] = "INSPECT";
   char command10Name[10] = "DROP";
 
-  Command* sleep = new Command(command1Name,0);
-  Command* cut = new Command(command2Name,0);
-  Command* help = new Command(command3Name,0);
-  Command* quit = new Command(command4Name,0);
-  Command* inventory = new Command(command5Name,0);
-  Command* unlock = new Command(command6Name,0);
-  Command* go = new Command(command7Name,1);
-  Command* grab = new Command(command8Name,2);
-  Command* inspect = new Command(command9Name,3);
-  Command* drop = new Command(command10Name,4);
+  Command* sleep = new Command(command1Name,0, "Sleep");
+  Command* cut = new Command(command2Name,0, "Cut");
+  Command* help = new Command(command3Name,0, "Help");
+  Command* quit = new Command(command4Name,0, "Quit");
+  Command* inventory = new Command(command5Name,0, "Inventory");
+  Command* unlock = new Command(command6Name,0, "Unlock");
+  Command* go = new Command(command7Name,1, "Go");
+  Command* grab = new Command(command8Name,2, "Grab");
+  Command* inspect = new Command(command9Name,3, "Inspect");
+  Command* drop = new Command(command10Name,4, "Drop");
 // create items
   winch = new Item("WINCH","a heavy winch that can be used to wind rope","winch");
   knife = new Item("KNIFE","a well-sharpened, serrated knife","knife");
@@ -395,7 +400,7 @@ int main(){
 	  running = false;
 	}
     //cut - checks for certain room and item (triggers good ending)
-      }else if(commandPtr = cut){
+      }else if(commandPtr == cut){
 	if (vectorContains(knife,inventory)){
 	  cout << "you saw through the rope and the lifeboat splashes into the water." << endl;
 	  cout << "..." << endl;
@@ -403,16 +408,64 @@ int main(){
 	  cout << "..." << endl;
 	  cout << "you look around you at the vast expanse of ocean and start rowing." << endl;
 	  cout << "..." << endl;
-	  cout << "(Neutral Ending << endl;" << endl;
+	  cout << "(Neutral Ending)" << endl;
 	  cout << "--------------------------------------" << endl;
+
+	  running = false;
+	} else {
+	  cout << "You do not have anything to cut the rope with!" << endl;
 	}
     //help - prints objective and valid commands
-      }else if(commandPtr = help){
+      }else if(commandPtr == help){
+	cout << "you are alone on a ship" << endl;
+	cout << "find a way off of it." << endl;
+        cout <<  << endl;
+        cout << "Your command words are:" << endl;
+
+	for (auto it = validCommands.begin(); it != validCommands.end(); it++){
+	  cout << (*it)->printName << endl;
+	}
     //quit - ends game
-      }else if(commandPtr = quit){
+      }else if(commandPtr == quit){
+
+	cout << "Goodbye!" << endl;
+	cout << "--------------------------------------" << endl;
+	
+	running = false;
     //inventory - prints inventory items
-      }else if(commandPtr = unlock){
+      }else if(commandPtr == inventory){
+	cout << "There Are " << inventory.size() << " items in your inventory."<< endl;
+	for (auto it = inventory.begin(); it != inventory.end(); it++){
+          cout << (*it)->printName << ": " << (*it)->description << endl;
+        }
     //unlock - checks for certain room and 4 items (triggers neutral ending)
+      }else if(commandPtr == unlock){
+	frag1 = vectorContains(code_fragment1,inventory);
+	frag2 = vectorContains(code_fragment2,inventory);
+	frag3 = vectorContains(code_fragment3,inventory);
+	frag4 = vectorContains(code_fragment4,inventory);
+
+	if (frag1 and frag2 and frag3 and frag4){
+	  cout << "you unlock the controls by piecing together the code you gathered."<< endl;
+	  cout << "..."<< endl;
+	  cout << "you steer the ship away from the collision course it was on and towards the land on the map."<< endl;
+	  cout << "..."<< endl;
+	  cout << "several hours later, you arrive at the shore."<< endl;
+	  cout << "..."<< endl;
+	  cout << "(Good Ending)"<< endl;
+	  cout << "--------------------------------------"<< endl;
+	  
+	  running = false;
+	} else if (frag1 or frag2 or frag3 or frag4) {
+	  cout << "You need a full code to unlock this!" << endl;
+	} else {
+	  cout << "You need a code to unlock the controls" << endl;
+	}
+	
+	frag1 = false;
+	frag2 = false;
+	frag3 = false;
+	frag4 = false;
       }
       break;
     // 2 word commands:
@@ -468,9 +521,10 @@ int main(){
 */
 // Command class needs;
 /*
-  constructor(const char* name, int parameterType)
+  constructor(const char* name, int parameterType, const char* printName)
   public .name (const char*) (all caps)
   .returnParameterType() method
+  public .printName (const char*)
 */
 // Interactible class needs:
 /*
