@@ -9,14 +9,12 @@
 #include <type_traits>
 #include <cstring>
 #include <cctype>
-#include "Command.h"
 #include <vector>
 #include <map>
 #include <iostream>
+#include <algorith,>
 
 using namespace std;
-
-ios::sync_with_stdio(false);
 
 // function to remove whitespace/punctuation from a carray and make it uppercase
 void strip(char (&input)[81]){
@@ -83,7 +81,7 @@ bool vectorContains(const object* input,const vector<object*> &container){
 
 // function to get two word commands
 // take in 2 carrays and vector of command pointers commands
-void getCommand(Command* &command, char* &direction, Item* &item, Interaction* &interaction, Item* &inventoryItem, const vector<Command*> &commands, const vector<char*> &directions, const vector<Item*> &items, const vector<Interaction*> &interactions, const vector<Item*> &inventory){
+void getCommand(Command* &command, char* &direction, Item* &item, Interactible* &interactible, Item* &inventoryItem, const vector<Command*> &commands, const vector<char*> &directions, const vector<Item*> &items, const vector<Interaction*> &interactions, const vector<Item*> &inventory){
   bool noCommand = true;
   bool whitespaceCleared = false;
   char prompt[24] = "What do you want to do?";
@@ -97,7 +95,7 @@ void getCommand(Command* &command, char* &direction, Item* &item, Interaction* &
     command = nullptr;
     direction = nullptr;
     item = nullptr;
-    interaction = nullptr;
+    interactible = nullptr;
     inventoryItem = nullptr;
 
     whitespaceCleared = false;
@@ -143,7 +141,7 @@ void getCommand(Command* &command, char* &direction, Item* &item, Interaction* &
 	}
 	break;
       case 3:
-	if (isValid(second, interactions, interaction)){
+	if (isValid(second, interactibles, interactible)){
 	  noCommand = false;
 	} else {
 	  cout << second << invalid << endl;
@@ -199,65 +197,56 @@ int main(){
   char interactibleList[44] = "You feel like taking a closer look at the: ";
 
 // define commands and add vectors of command pointers to rooms
-  char command1Name[10] = "SLEEP";
-  char command2Name[10] = "CUT";
-  char command3Name[10] = "HELP";
-  char command4Name[10] = "QUIT";
-  char command5Name[10] = "INVENTORY";
-  char command6Name[10] = "UNLOCK";
-  char command7Name[10] = "GO";
-  char command8Name[10] = "GRAB";
-  char command9Name[10] = "INSPECT";
-  char command10Name[10] = "DROP";
 
-  Command* sleep = new Command(command1Name,0, "Sleep");
-  Command* cut = new Command(command2Name,0, "Cut");
-  Command* help = new Command(command3Name,0, "Help");
-  Command* quit = new Command(command4Name,0, "Quit");
-  Command* inventory = new Command(command5Name,0, "Inventory");
-  Command* unlock = new Command(command6Name,0, "Unlock");
-  Command* go = new Command(command7Name,1, "Go");
-  Command* grab = new Command(command8Name,2, "Grab");
-  Command* inspect = new Command(command9Name,3, "Inspect");
-  Command* drop = new Command(command10Name,4, "Drop");
+  Command* sleep = new Command("SLEEP",0, "Sleep");
+  Command* cut = new Command("CUT",0, "Cut");
+  Command* help = new Command("HELP",0, "Help");
+  Command* quit = new Command("QUIT",0, "Quit");
+  Command* inventory = new Command("INVENTORY",0, "Inventory");
+  Command* unlock = new Command("UNLOCK",0, "Unlock");
+  Command* go = new Command("GO",1, "Go");
+  Command* grab = new Command("GRAB",2, "Grab");
+  Command* inspect = new Command("INSPECT",3, "Inspect");
+  Command* drop = new Command("DROP",4, "Drop");
+
 // create items
-  winch = new Item("WINCH","a heavy winch that can be used to wind rope","winch");
-  knife = new Item("KNIFE","a well-sharpened, serrated knife","knife");
-  wrench = new Item("WRENCH","a sturdy red wrench for unscrewing bolts","wrench");
-  keyring = new Item("KEYRING","a keyring with a chefs hat keychain", "keyring");
-  keycard = new Item("KEYCARD","a small black keycard", "keycard");
-  crowbar = new Item("CROWBAR","a solid metal crowbar", "crowbar");
-  code_fragment1 = new Item("NOTE","a note that has a piece of a code","note");
-  code_fragment2 = new Item("RECIPE","a recipe that has a part of a code scribbled on the back","recipe");
-  code_fragment3 = new Item("DRAWING","a drawing of a boat with a code written on top","drawing");
-  code_fragment4 = new Item("FLARE","a flare with a part of a code written on the side","flare");
-	    
+  Item* winch = new Item("WINCH","a heavy winch that can be used to wind rope","winch");
+  Item* knife = new Item("KNIFE","a well-sharpened, serrated knife","knife");
+  Item* wrench = new Item("WRENCH","a sturdy red wrench for unscrewing bolts","wrench");
+  Item* keyring = new Item("KEYRING","a keyring with a chefs hat keychain", "keyring");
+  Item* keycard = new Item("KEYCARD","a small black keycard", "keycard");
+  Item* crowbar = new Item("CROWBAR","a solid metal crowbar", "crowbar");
+  Item* code_fragment1 = new Item("NOTE","a note that has a piece of a code","note");
+  Item* code_fragment2 = new Item("RECIPE","a recipe that has a part of a code scribbled on the back","recipe");
+  Item* code_fragment3 = new Item("DRAWING","a drawing of a boat with a code written on top","drawing");
+  Item* code_fragment4 = new Item("FLARE","a flare with a part of a code written on the side","flare");
+
 // set up all rooms and their dialogue before main loop
-  fwd_deck = new Room("on the forward deck of a ship");
-  prt_deck = new Room("on the port deck of a ship");
-  upper_hall = new Room("in a hall on the upper part of a ship");        
-  navigation = new Room("in a room filled with maps, there is a flashing screen in the center");        
-  captains_office = new Room("in a room with a desk, it appears to be the captains office");
-  control_room = new Room("in a room with a bunch of screens and dials, there is a steering wheel and a keypad in the center\nYou can attempt to unlock the controls");        
-  sbd_deck = new Room("on the starboard deck of a ship, there is a lifeboat hanging over the side");        
-  lifeboat = new Room("in a lifeboat on the starboard side of the ship, there is a rope holding it up" "\nYou can attempt to cut the rope");        
-  rear_deck = new Room("on the aft deck of a ship");        
-  lower_hall1 = new Room("in a long hall in the belly of a ship");        
-  mechanic_room = new Room("in a messy room with tools strewn about");
-  engine_access = new Room("in a small closet with a ladder leading down");
-  engine_room = new Room("in a cramped room with roaring engines");
-  freezer = new Room("in a cold room with meat hanging from the ceiling");
-  cargo_hold = new Room("in a large space with boxes lining the walls");        
-  lower_hall2 = new Room("in a long hall in the belly of a ship");
-  crew_room = new Room("in the room of someone who crewed the ship, there is a familiar and comfortable looking bed in the corner");
-  mess_hall = new Room("in a large room with many tables");        
-  kitchen = new Room("in a well-lit kitchen");        
-  pantry = new Room("in a fully-stocked pantry");        
-  lower_hall3 = new Room("in a long hall in the belly of a ship");        
-  chef_room = new Room("in a room with recipes pinned to the walls");
-  captains_quarters = new Room("in a tidy room with a captains hat on the bed");        
-  bathroom = new Room("in a small bathroom with things tossed everywhere");
-  engine_hallway = new Room("in a branching hallway. you hear a faint hum from the portside branch, and the creaking of wood from the starboard branch")
+  Room* fwd_deck = new Room("on the forward deck of a ship");
+  Room* prt_deck = new Room("on the port deck of a ship");
+  Room* upper_hall = new Room("in a hall on the upper part of a ship");        
+  Room* navigation = new Room("in a room filled with maps, there is a flashing screen in the center");        
+  Room* captains_office = new Room("in a room with a desk, it appears to be the captains office");
+  Room* control_room = new Room("in a room with a bunch of screens and dials, there is a steering wheel and a keypad in the center\nYou can attempt to unlock the controls");        
+  Room* sbd_deck = new Room("on the starboard deck of a ship, there is a lifeboat hanging over the side");        
+  Room* lifeboat = new Room("in a lifeboat on the starboard side of the ship, there is a rope holding it up" "\nYou can attempt to cut the rope"); 
+  Room* rear_deck = new Room("on the aft deck of a ship");        
+  Room* lower_hall1 = new Room("in a long hall in the belly of a ship");        
+  Room* mechanic_room = new Room("in a messy room with tools strewn about");
+  Room* engine_access = new Room("in a small closet with a ladder leading down");
+  Room* engine_room = new Room("in a cramped room with roaring engines");
+  Room* freezer = new Room("in a cold room with meat hanging from the ceiling");
+  Room* cargo_hold = new Room("in a large space with boxes lining the walls");        
+  Room* lower_hall2 = new Room("in a long hall in the belly of a ship");
+  Room* crew_room = new Room("in the room of someone who crewed the ship, there is a familiar and comfortable looking bed in the corner");
+  Room* mess_hall = new Room("in a large room with many tables");        
+  Room* kitchen = new Room("in a well-lit kitchen");        
+  Room* pantry = new Room("in a fully-stocked pantry");        
+  Room* lower_hall3 = new Room("in a long hall in the belly of a ship");        
+  Room* chef_room = new Room("in a room with recipes pinned to the walls");
+  Room* captains_quarters = new Room("in a tidy room with a captains hat on the bed");        
+  Room* bathroom = new Room("in a small bathroom with things tossed everywhere");
+  Room* engine_hallway = new Room("in a branching hallway. you hear a faint hum from the portside branch, and the creaking of wood from the starboard branch");
 
   char fwd[8] = "FORWARD";
   char aft[4] = "AFT";
@@ -279,7 +268,7 @@ int main(){
   mechanic_room->exits = {{prt,lower_hall1}};
   engine_access->exits = {{sbd,lower_hall1},{dwn,engine_room}};
   engine_room->exits = {{fwd,engine_hallway},{up,engine_access}};
-  engine_hallway->exits = {{prt,freezer},{sbd,cargo_hold},{aft,engine_room}}
+  engine_hallway->exits = {{prt,freezer},{sbd,cargo_hold},{aft,engine_room}};
   freezer->exits = {{aft,engine_hallway}};
   cargo_hold->exits = {{aft,engine_hallway}};
   lower_hall2->exits = {{fwd,lower_hall3},{aft,lower_hall1},{prt,mess_hall},{sbd,crew_room}};
@@ -292,36 +281,36 @@ int main(){
   captains_quarters->exits = {{aft,lower_hall3},{sbd,bathroom}};
   bathroom->exits = {{prt,captains_quarters}};
   
-  screen = new Interactible("SCREEN","you see that the screen says: \n**Collision Imminent, T-8 Hours**", "Screen");
+  Interactible* screen = new Interactible("SCREEN","you see that the screen says: \n**Collision Imminent, T-8 Hours**", "Screen");
   navigation->hasInteractible = true;
   navigation->interactibles = {screen};
 
 // set up each room's command* vector
-  fwd_deck->commands = {help,inventory,quit,go,inventory,grab,drop};
-  prt_deck->commands = {help,inventory,quit,go,inventory,grab,drop};
-  upper_hall->commands = {help,inventory,quit,go,inventory,grab,drop};
-  navigation->commands = {help,inventory,quit,go,inventory,grab,drop,inspect};
-  captains_office->commands = {help,inventory,quit,go,inventory,grab,drop};
-  control_room->commands = {help,inventory,quit,go,inventory,grab,drop,unlock};
-  sbd_deck->commands = {help,inventory,quit,go,inventory,grab,drop};
-  lifeboat->commands = {help,inventory,quit,go,inventory,grab,drop,cut};
-  rear_deck->commands = {help,inventory,quit,go,inventory,grab,drop};
-  lower_hall1->commands = {help,inventory,quit,go,inventory,grab,drop};
-  mechanic_room->commands = {help,inventory,quit,go,inventory,grab,drop};
-  engine_access->commands = {help,inventory,quit,go,inventory,grab,drop};
-  engine_room->commands = {help,inventory,quit,go,inventory,grab,drop};
-  freezer->commands = {help,inventory,quit,go,inventory,grab,drop};
-  cargo_hold->commands = {help,inventory,quit,go,inventory,grab,drop};
-  lower_hall2->commands = {help,inventory,quit,go,inventory,grab,drop};
-  crew_room->commands = {help,inventory,quit,go,inventory,grab,drop,sleep};
-  mess_hall->commands = {help,inventory,quit,go,inventory,grab,drop};
-  kitchen->commands = {help,inventory,quit,go,inventory,grab,drop};
-  pantry->commands = {help,inventory,quit,go,inventory,grab,drop};
-  lower_hall3->commands = {help,inventory,quit,go,inventory,grab,drop};
-  chef_room->commands = {help,inventory,quit,go,inventory,grab,drop};
-  captains_quarters->commands = {help,inventory,quit,go,inventory,grab,drop};
-  bathroom->commands = {help,inventory,quit,go,inventory,grab,drop};
-  engine_hallway->commands = {help,inventory,quit,go,inventory,grab,drop};
+  fwd_deck->commands = {help,inventory,quit,go,grab,drop};
+  prt_deck->commands = {help,inventory,quit,go,grab,drop};
+  upper_hall->commands = {help,inventory,quit,go,grab,drop};
+  navigation->commands = {help,inventory,quit,go,grab,drop,inspect};
+  captains_office->commands = {help,inventory,quit,go,grab,drop};
+  control_room->commands = {help,inventory,quit,go,grab,drop,unlock};
+  sbd_deck->commands = {help,inventory,quit,go,grab,drop};
+  lifeboat->commands = {help,inventory,quit,go,grab,drop,cut};
+  rear_deck->commands = {help,inventory,quit,go,grab,drop};
+  lower_hall1->commands = {help,inventory,quit,go,grab,drop};
+  mechanic_room->commands = {help,inventory,quit,go,grab,drop};
+  engine_access->commands = {help,inventory,quit,go,grab,drop};
+  engine_room->commands = {help,inventory,quit,go,grab,drop};
+  freezer->commands = {help,inventory,quit,go,grab,drop};
+  cargo_hold->commands = {help,inventory,quit,go,grab,drop};
+  lower_hall2->commands = {help,inventory,quit,go,grab,drop};
+  crew_room->commands = {help,inventory,quit,go,grab,drop,sleep};
+  mess_hall->commands = {help,inventory,quit,go,grab,drop};
+  kitchen->commands = {help,inventory,quit,go,grab,drop};
+  pantry->commands = {help,inventory,quit,go,grab,drop};
+  lower_hall3->commands = {help,inventory,quit,go,grab,drop};
+  chef_room->commands = {help,inventory,quit,go,grab,drop};
+  captains_quarters->commands = {help,inventory,quit,go,grab,drop};
+  bathroom->commands = {help,inventory,quit,go,grab,drop};
+  engine_hallway->commands = {help,inventory,quit,go,grab,drop};
 
 // add items to each room to start
   
@@ -334,7 +323,7 @@ int main(){
   cout << endl;
   
 // main loop
-  while running{
+  while (running){
 
     commandPtr = nullptr;
     inventoryItemPtr = nullptr;
@@ -352,13 +341,13 @@ int main(){
     validInteractibles = currentRoom->interactibles;
     validItems = currentRoom->items;
     
-    cout << youAre << currentRoom->Description;
+    cout << youAre << currentRoom->description;
     
     // list exits
     cout << exitsList;
     for (auto it = validExits.begin(); it != validExits.end(); it++){
       cout << *it;
-      if(it != validExits.end()){
+      if(next(it) != validExits.end()){
 	cout << spacer;
       }
     }
@@ -368,7 +357,7 @@ int main(){
       cout << itemList;
       for (auto it = validItems.begin(); it != validItems.end(); it++){
 	cout << (*it)->printName;
-	if(it != validItems.end()){
+	if(next(it) != validItems.end()){
 	  cout << spacer;
 	}
       }
@@ -379,7 +368,7 @@ int main(){
       cout << interactibleList;
       for (auto it = validInteractibles.begin(); it != validInteractibles.end(); it++){
         cout << (*it)->printName;
-        if(it != validInteractibles.end()){
+        if(next(it) != validInteractibles.end()){
           cout << spacer;
         }
       }
@@ -426,7 +415,7 @@ int main(){
       }else if(commandPtr == help){
 	cout << "you are alone on a ship" << endl;
 	cout << "find a way off of it." << endl;
-        cout <<  << endl;
+        cout << endl;
         cout << "Your command words are:" << endl;
 
 	for (auto it = validCommands.begin(); it != validCommands.end(); it++){
