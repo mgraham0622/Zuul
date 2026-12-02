@@ -241,6 +241,7 @@ int main(){
   chef_room = new Room("in a room with recipes pinned to the walls");
   captains_quarters = new Room("in a tidy room with a captains hat on the bed");        
   bathroom = new Room("in a small bathroom with things tossed everywhere");
+  engine_hallway = new Room("in a branching hallway. you hear a faint hum from the portside branch, and the creaking of wood from the starboard branch")
 
   char fwd[8] = "FORWARD";
   char aft[4] = "AFT";
@@ -248,10 +249,36 @@ int main(){
   char sbd[10] = "STARBOARD";
   char up[3] = "UP";
   char dwn[5] = "DOWN";
-  captains_office.exits = {{sbd,navigation}};
-  fwd_deck.exits = {{prt,prt_deck},{sbd,sbd_deck}};
-  prt_deck.exits = {{up,upper_hall},{aft,rear_deck},{fwd,fwd_deck}};
-  upper_hall.exits = 
+  
+  captains_office->exits = {{sbd,navigation}};
+  fwd_deck->exits = {{prt,prt_deck},{sbd,sbd_deck}};
+  prt_deck->exits = {{up,upper_hall},{aft,rear_deck},{fwd,fwd_deck}};
+  upper_hall->exits = {{fwd,control_room},{aft,navigation},{down,prt_deck}};
+  navigation->exits = {{fwd,upper_hall},{prt,captains_office}};
+  control_room->exits = {{aft,upper_hall}};
+  sbd_deck->exits = {{aft,rear_deck},{fwd,fwd_deck},{sbd,lifeboat}};
+  lifeboat->exits = {{prt,sbd_deck}};
+  rear_deck->exits = {{prt,prt_deck},{sbd,sbd_deck},{dwn,lower_hall1}};
+  lower_hall1->exits = {{fwd,lower_hall2},{up,rear_deck},{sbd,mechanic_room},{prt,engine_access}};
+  mechanic_room->exits = {{prt,lower_hall1}};
+  engine_access->exits = {{sbd,lower_hall1},{dwn,engine_room}};
+  engine_room->exits = {{fwd,engine_hallway},{up,engine_access}};
+  engine_hallway->exits = {{prt,freezer},{sbd,cargo_hold},{aft,engine_room}}
+  freezer->exits = {{aft,engine_hallway}};
+  cargo_hold->exits = {{aft,engine_hallway}};
+  lower_hall2->exits = {{fwd,lower_hall3},{aft,lower_hall1},{prt,mess_hall},{sbd,crew_room}};
+  crew_room->exits = {{prt,lower_hall2}};
+  mess_hall->exits = {{sbd,lower_hall2}};
+  lower_hall3->exits = {{aft,lower_hall2},{prt,kitchen},{sbd,chef_room},{fwd,captains_quarters}};
+  kitchen->exits = {{fwd,pantry},{sbd,lower_hall3}};
+  pantry->exits = {{aft,kitchen}};
+  chef_room->exits = {{prt,lower_hall3}};
+  captains_quarters->exits = {{aft,lower_hall3},{sbd,bathroom}};
+  bathroom->exits = {{prt,captains_quarters}};
+  
+  screen = new Interactible("SCREEN","you see that the screen says: \n**Collision Imminent, T-8 Hours**");
+  navigation->hasInteractible = true;
+  navigation->interactibles = {screen};
   
 // each room has item* vector and command* vector
   cout << "Welcome to Trouble on the High Seas!" << endl;
@@ -363,16 +390,13 @@ int main(){
   public .locked boolean flag
   public .lockMessage const char*
   public .key Item*
-  public .hasInspectable boolean flag
+  public .hasIteractible boolean flag
   public .hasItem boolean flag
   public .items item vector
   public .exits map (char* key, Room* value)
   public .interactibles Interactible* vector
   public .commands Command vector
   .addItem(Item* item) method
-  .addInspectable(Imspectable* inspectable) method
-  .addExit(char* key, Room* value) method
-  .addCommand(Command* command) method
   .lock(Item* key,char* lockMessage) method
 */
 // Item class needs:
