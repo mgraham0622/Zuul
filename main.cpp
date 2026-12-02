@@ -215,7 +215,18 @@ int main(){
   Command* grab = new Command(command8Name,2);
   Command* inspect = new Command(command9Name,3);
   Command* drop = new Command(command10Name,4);
-
+// create items
+  winch = Item(cargo_hold,"a heavy winch that can be used to wind rope","winch");
+  knife = Item(kitchen,"a well-sharpened, serrated knife","knife");
+  wrench = Item(mechanic_room,"a sturdy red wrench for unscrewing bolts","wrench");
+  keyring = Item(pantry,"a keyring with a chefs hat keychain", "keyring");
+  keycard = Item(mess_hall,"a small black keycard", "keycard");
+  crowbar = Item(freezer,"a solid metal crowbar", "crowbar");
+  code_fragment1 = Item(bathroom,"a note that has a piece of a code","note");
+  code_fragment2 = Item(chef_room,"a recipe that has a part of a code scribbled on the back","recipe");
+  code_fragment3 = Item(crew_room,"a drawing of a boat with a code written on top","drawing");
+  code_fragment4 = Item(lifeboat,"a flare with a part of a code written on the side","flare");
+	    
 // set up all rooms and their dialogue before main loop
   fwd_deck = new Room("on the forward deck of a ship");
   prt_deck = new Room("on the port deck of a ship");
@@ -279,14 +290,44 @@ int main(){
   screen = new Interactible("SCREEN","you see that the screen says: \n**Collision Imminent, T-8 Hours**");
   navigation->hasInteractible = true;
   navigation->interactibles = {screen};
+
+// set up each room's command* vector
+  fwd_deck->commands = {help,inventory,quit,go,inventory,grab,drop};
+  prt_deck->commands = {help,inventory,quit,go,inventory,grab,drop};
+  upper_hall->commands = {help,inventory,quit,go,inventory,grab,drop};
+  navigation->commands = {help,inventory,quit,go,inventory,grab,drop,inspect};
+  captains_office->commands = {help,inventory,quit,go,inventory,grab,drop};
+  control_room->commands = {help,inventory,quit,go,inventory,grab,drop,unlock};
+  sbd_deck->commands = {help,inventory,quit,go,inventory,grab,drop};
+  lifeboat->commands = {help,inventory,quit,go,inventory,grab,drop,cut};
+  rear_deck->commands = {help,inventory,quit,go,inventory,grab,drop};
+  lower_hall1->commands = {help,inventory,quit,go,inventory,grab,drop};
+  mechanic_room->commands = {help,inventory,quit,go,inventory,grab,drop};
+  engine_access->commands = {help,inventory,quit,go,inventory,grab,drop};
+  engine_room->commands = {help,inventory,quit,go,inventory,grab,drop};
+  freezer->commands = {help,inventory,quit,go,inventory,grab,drop};
+  cargo_hold->commands = {help,inventory,quit,go,inventory,grab,drop};
+  lower_hall2->commands = {help,inventory,quit,go,inventory,grab,drop};
+  crew_room->commands = {help,inventory,quit,go,inventory,grab,drop,sleep};
+  mess_hall->commands = {help,inventory,quit,go,inventory,grab,drop};
+  kitchen->commands = {help,inventory,quit,go,inventory,grab,drop};
+  pantry->commands = {help,inventory,quit,go,inventory,grab,drop};
+  lower_hall3->commands = {help,inventory,quit,go,inventory,grab,drop};
+  chef_room->commands = {help,inventory,quit,go,inventory,grab,drop};
+  captains_quarters->commands = {help,inventory,quit,go,inventory,grab,drop};
+  bathroom->commands = {help,inventory,quit,go,inventory,grab,drop};
+  engine_hallway->commands = {help,inventory,quit,go,inventory,grab,drop};
+
+// add items to each room to start
   
-// each room has item* vector and command* vector
+  
+  currentRoom = fwd_deck;
   cout << "Welcome to Trouble on the High Seas!" << endl;
   cout << "You find yourself on an abandoned ship with no memory," << endl;
   cout << "find a way to get to land." << endl;
   cout << "Type 'help' if you need help." << endl;
   cout << endl;
-  cout << currentRoom->description << endl;
+
 // main loop
   while running{
     //update exits
