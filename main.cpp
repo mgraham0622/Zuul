@@ -335,6 +335,13 @@ int main(){
   
 // main loop
   while running{
+
+    commandPtr = nullptr;
+    inventoryItemPtr = nullptr;
+    itemPtr = nullptr;
+    interactiblePtr = nullptr;
+    exitPtr = nullptr;
+      
     //update exits
     validExits = {};
     for (auto it = (currentRoom->exits).begin(); it != (currentRoom->exits).end(); it++){
@@ -478,19 +485,23 @@ int main(){
     case 2:
     // grab - takes room item, turns to inventory item
       if(commandPtr == grab){
-	
+	cout << "You grab the " << itemPtr->printName << endl;
+	inventory.push_back(itemPtr);
+	currentRoom->items.erase(remove(currentRoom->items.begin(), currentRoom->items.end(),itemPtr),currentRoom->items.end());
       }
       break;
     case 3:
-    // inspect - takes inspectable
+    // inspect - takes interactible
       if(commandPtr == inspect){
-	
+	cout << interactiblePtr->description << endl;
       }
       break;
     case 4:
     // drop - takes inventory item, leaves as room item
       if (commandPtr == drop){
-	
+	cout << "You drop the " << inventoryItemPtr->printName << endl;
+        currentRoom->items.push_back(inventoryItemPtr);
+        inventory.erase(remove(inventory.begin(), inventory.end(),inventoryItemPtr),inventory.end());
       }
       break;
     }
@@ -502,6 +513,7 @@ int main(){
   public .description const char*
   public .locked boolean flag
   public .lockMessage const char*
+  public .unLockMessage const char*
   public .key Item*
   public .hasIteractible boolean flag
   public .hasItem boolean flag
@@ -510,7 +522,7 @@ int main(){
   public .interactibles Interactible* vector
   public .commands Command vector
   .addItem(Item* item) method
-  .lock(Item* key,char* lockMessage) method
+  .lock(Item* key, const char* lockMessage, const chat* unLockMessahe) method
 */
 // Item class needs:
 /*
