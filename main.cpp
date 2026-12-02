@@ -12,7 +12,7 @@
 #include <vector>
 #include <map>
 #include <iostream>
-#include <algorith,>
+#include <algorithm>
 
 using namespace std;
 
@@ -81,7 +81,7 @@ bool vectorContains(const object* input,const vector<object*> &container){
 
 // function to get two word commands
 // take in 2 carrays and vector of command pointers commands
-void getCommand(Command* &command, char* &direction, Item* &item, Interactible* &interactible, Item* &inventoryItem, const vector<Command*> &commands, const vector<char*> &directions, const vector<Item*> &items, const vector<Interaction*> &interactions, const vector<Item*> &inventory){
+void getCommand(Command* &command, char* &direction, Item* &item, Interactible* &interactible, Item* &inventoryItem, const vector<Command*> &commands, const vector<char*> &directions, const vector<Item*> &items, const vector<Interactible*> &interactibles, const vector<Item*> &inventory){
   bool noCommand = true;
   bool whitespaceCleared = false;
   char prompt[24] = "What do you want to do?";
@@ -341,7 +341,7 @@ int main(){
     validInteractibles = currentRoom->interactibles;
     validItems = currentRoom->items;
     
-    cout << youAre << currentRoom->description;
+    cout << youAre << currentRoom->description << endl;
     
     // list exits
     cout << exitsList;
