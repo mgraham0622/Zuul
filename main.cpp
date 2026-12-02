@@ -216,16 +216,16 @@ int main(){
   Command* inspect = new Command(command9Name,3);
   Command* drop = new Command(command10Name,4);
 // create items
-  winch = Item(cargo_hold,"a heavy winch that can be used to wind rope","winch");
-  knife = Item(kitchen,"a well-sharpened, serrated knife","knife");
-  wrench = Item(mechanic_room,"a sturdy red wrench for unscrewing bolts","wrench");
-  keyring = Item(pantry,"a keyring with a chefs hat keychain", "keyring");
-  keycard = Item(mess_hall,"a small black keycard", "keycard");
-  crowbar = Item(freezer,"a solid metal crowbar", "crowbar");
-  code_fragment1 = Item(bathroom,"a note that has a piece of a code","note");
-  code_fragment2 = Item(chef_room,"a recipe that has a part of a code scribbled on the back","recipe");
-  code_fragment3 = Item(crew_room,"a drawing of a boat with a code written on top","drawing");
-  code_fragment4 = Item(lifeboat,"a flare with a part of a code written on the side","flare");
+  winch = new Item("WINCH","a heavy winch that can be used to wind rope","winch");
+  knife = new Item("KNIFE","a well-sharpened, serrated knife","knife");
+  wrench = new Item("WRENCH","a sturdy red wrench for unscrewing bolts","wrench");
+  keyring = new Item("KEYRING","a keyring with a chefs hat keychain", "keyring");
+  keycard = new Item("KEYCARD","a small black keycard", "keycard");
+  crowbar = new Item("CROWBAR","a solid metal crowbar", "crowbar");
+  code_fragment1 = new Item("NOTE","a note that has a piece of a code","note");
+  code_fragment2 = new Item("RECIPE","a recipe that has a part of a code scribbled on the back","recipe");
+  code_fragment3 = new Item("DRAWING","a drawing of a boat with a code written on top","drawing");
+  code_fragment4 = new Item("FLARE","a flare with a part of a code written on the side","flare");
 	    
 // set up all rooms and their dialogue before main loop
   fwd_deck = new Room("on the forward deck of a ship");
@@ -287,7 +287,7 @@ int main(){
   captains_quarters->exits = {{aft,lower_hall3},{sbd,bathroom}};
   bathroom->exits = {{prt,captains_quarters}};
   
-  screen = new Interactible("SCREEN","you see that the screen says: \n**Collision Imminent, T-8 Hours**");
+  screen = new Interactible("SCREEN","you see that the screen says: \n**Collision Imminent, T-8 Hours**", "Screen");
   navigation->hasInteractible = true;
   navigation->interactibles = {screen};
 
@@ -327,7 +327,7 @@ int main(){
   cout << "find a way to get to land." << endl;
   cout << "Type 'help' if you need help." << endl;
   cout << endl;
-
+  
 // main loop
   while running{
     //update exits
@@ -355,7 +355,7 @@ int main(){
     if (validItems.size() != 0){
       cout << itemList;
       for (auto it = validItems.begin(); it != validItems.end(); it++){
-	cout << *it;
+	cout << (*it)->printName;
 	if(it != validItems.end()){
 	  cout << spacer;
 	}
@@ -366,7 +366,7 @@ int main(){
     if (validInteractibles.size() != 0){
       cout << interactibleList;
       for (auto it = validInteractibles.begin(); it != validInteractibles.end(); it++){
-        cout << *it;
+        cout << (*it)->printName;
         if(it != validInteractibles.end()){
           cout << spacer;
         }
@@ -383,10 +383,29 @@ int main(){
     //sleep - checks for certain room (triggers bad ending)
       if(commandPtr == sleep){
 	if (currentRoom == crew_room){
-	  
+	  cout <<"you drift to sleep in the familiar bed" << endl;
+	  cout <<"..." << endl;
+	  cout <<"the next thing you know, you are awoken by a violent crash." << endl;
+	  cout <<"..." << endl;
+	  cout <<"the ship fills with water, leaving you to a slow, cold death." << endl;
+	  cout <<"..." << endl;
+	  cout <<"(Bad Ending)" << endl;
+	  cout << "--------------------------------------" << endl;
+
+	  running = false;
 	}
     //cut - checks for certain room and item (triggers good ending)
       }else if(commandPtr = cut){
+	if (vectorContains(knife,inventory)){
+	  cout << "you saw through the rope and the lifeboat splashes into the water." << endl;
+	  cout << "..." << endl;
+	  cout << "a few hours later the boat disappears over the horizon." << endl;
+	  cout << "..." << endl;
+	  cout << "you look around you at the vast expanse of ocean and start rowing." << endl;
+	  cout << "..." << endl;
+	  cout << "(Neutral Ending << endl;" << endl;
+	  cout << "--------------------------------------" << endl;
+	}
     //help - prints objective and valid commands
       }else if(commandPtr = help){
     //quit - ends game
@@ -442,9 +461,10 @@ int main(){
 */
 // Item class needs:
 /*
-  constructor(const char* name,const char* description)
-  public .name (char*)
-  public .description (char*)
+  constructor(const char* name,const char* description,const char* printName)
+  public .name (const char*)
+  public .description (const char*)
+  public .printName(const char*)
 */
 // Command class needs;
 /*
@@ -454,7 +474,8 @@ int main(){
 */
 // Interactible class needs:
 /*
-  constructor(const char* name,const char* description)
+  constructor(const char* name,const char* description, const char* printName)
   public .description (const char*)
   public .name (const char*)
+  public .printName (const char*)
 */
