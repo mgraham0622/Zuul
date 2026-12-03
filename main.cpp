@@ -14,6 +14,11 @@
 #include <iostream>
 #include <algorithm>
 
+#include "Room.h";
+#include "Item.h";
+#include "Command.h";
+#include "Interactible.h";
+
 using namespace std;
 
 // function to remove whitespace/punctuation from a carray and make it uppercase
@@ -196,8 +201,9 @@ int main(){
   char itemList[10] = "Item(s): ";
   char interactibleList[44] = "You feel like taking a closer look at the: ";
 
+// Create class objects on heap (automatically deleted when main() ends)
+  
 // define commands and add vectors of command pointers to rooms
-
   Command* sleep = new Command("SLEEP",0, "Sleep");
   Command* cut = new Command("CUT",0, "Cut");
   Command* help = new Command("HELP",0, "Help");
@@ -220,7 +226,8 @@ int main(){
   Item* code_fragment2 = new Item("RECIPE","a recipe that has a part of a code scribbled on the back","recipe");
   Item* code_fragment3 = new Item("DRAWING","a drawing of a boat with a code written on top","drawing");
   Item* code_fragment4 = new Item("FLARE","a flare with a part of a code written on the side","flare");
-
+  Item* captains_key = new Item("KEY","a small key that says \"captains quarters\"","key");
+  
 // set up all rooms and their dialogue before main loop
   Room* fwd_deck = new Room("on the forward deck of a ship");
   Room* prt_deck = new Room("on the port deck of a ship");
@@ -313,15 +320,34 @@ int main(){
   engine_hallway->commands = {help,inventory,quit,go,grab,drop};
 
 // add items to each room to start
+  captains_office->addItem(captains_key);
+  cargo_hold->addItem(winch);
+  kitchen->addItem(knife);
+  mechanic_room->addItem(wrench);
+  pantry->addItem(keyring);
+  mess_hall->addItem(keycard);
+  freezer->addItem(crowbar);
+  bathroom->addItem(code_fragment1);
+  chef_room->addItem(code_fragment2);
+  crew_room->addItem(code_fragment3);
+  lifeboat->addItem(code_fragment4);
   
-  
+// Lock certain rooms so they require certain items
+  captains_quarters->lock(captains_key,"it seems this room needs a key to open","you unlock the captains room");
+  lifeboat->lock(winch, "the boat is too far down to reach, it is suspended by thick rope","you use the winch to bring up the lifeboat");
+  cargo_hold->lock(knife,"the doors are tied with a thick string", "you cut through the string and open the doors");
+  engine_access->lock(wrench,"the door is bolted shut","you unscrew the bolts on the door");
+  chef_room->lock(keyring, "the door is locked, it appears to be the cooks room","you unlock and open the door");
+  mechanic_room->lock(keycard, "the door is locked, the keyhole appears to have been replaced with a card reader", "you swipe the keycard and open the door");
+  kitchen->lock(crowbar, "the doors appear to be boarded up from the outside","you pry off the boards from the doors and open them");
+
   currentRoom = fwd_deck;
   cout << "Welcome to Trouble on the High Seas!" << endl;
   cout << "You find yourself on an abandoned ship with no memory," << endl;
   cout << "find a way to get to land." << endl;
   cout << "Type 'help' if you need help." << endl;
   cout << endl;
-  
+
 // main loop
   while (running){
 
@@ -468,7 +494,17 @@ int main(){
     case 1:
     // go - takes direction - checks if room is unlocked, (if it is check for key and try to unlock/enter), moves into room
       if(commandPtr == go){
-	
+	if (currentRoom->exits.at(exitPtr)->locked){
+	  if(vectorContains(currentRoom->exits.at(exitPtr)->key,inventory)){
+	    cout << currentRoom->exits.at(exitPtr)->unlockMessage << endl;
+	    currentRoom->exits.at(exitPtr)->locked = false;
+	    currentRoom = currentRoom->exits.at(exitPtr);
+	  } else {
+	    cout << currentRoom->exits.at(exitPtr)->lockMessage << endl;
+	  }
+	} else {
+	  currentRoom = currentRoom->exits.at(exitPtr);
+	}
       }
       break;
     case 2:
@@ -502,7 +538,7 @@ int main(){
   public .description const char*
   public .locked boolean flag
   public .lockMessage const char*
-  public .unLockMessage const char*
+  public .unlockMessage const char*
   public .key Item*
   public .hasIteractible boolean flag
   public .hasItem boolean flag
@@ -511,7 +547,7 @@ int main(){
   public .interactibles Interactible* vector
   public .commands Command vector
   .addItem(Item* item) method
-  .lock(Item* key, const char* lockMessage, const chat* unLockMessahe) method
+  .lock(Item* key, const char* lockMessage, const chat* unlockMessage) method
 */
 // Item class needs:
 /*
