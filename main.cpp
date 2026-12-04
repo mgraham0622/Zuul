@@ -5,7 +5,7 @@
   
   Last Worked On: 12/2/26
 
-  Walkthrough/instructions in Readme
+  Walkthrough/instructions in README
 */
 
 #include <type_traits>
@@ -16,10 +16,10 @@
 #include <iostream>
 #include <algorithm>
 
-#include "Room.h";
-#include "Item.h";
-#include "Command.h";
-#include "Interactible.h";
+#include "Room.h"
+#include "Item.h"
+#include "Command.h"
+#include "Interactible.h"
 
 using namespace std;
 
