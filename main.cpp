@@ -219,7 +219,7 @@ int main(){
   bool frag3 = false;
   bool frag4 = false;
   
-  // Create class objects on heap (automatically deleted when main() ends)
+  // Create class objects on heap
   
   // define commands and add vectors of command pointers to rooms (thank god i can use string literals)
   Command* sleep = new Command("SLEEP",0, "Sleep");
@@ -283,7 +283,7 @@ int main(){
   captains_office->exits = {{sbd,navigation}};
   fwd_deck->exits = {{prt,prt_deck},{sbd,sbd_deck}};
   prt_deck->exits = {{up,upper_hall},{aft,rear_deck},{fwd,fwd_deck}};
-  upper_hall->exits = {{fwd,control_room},{aft,navigation},{down,prt_deck}};
+  upper_hall->exits = {{fwd,control_room},{aft,navigation},{dwn,prt_deck}};
   navigation->exits = {{fwd,upper_hall},{prt,captains_office}};
   control_room->exits = {{aft,upper_hall}};
   sbd_deck->exits = {{aft,rear_deck},{fwd,fwd_deck},{sbd,lifeboat}};
@@ -420,9 +420,11 @@ int main(){
       }
       cout << endl;
     }
+    cout << endl;
 
     // get commands
     getCommand(commandPtr,exitPtr,itemPtr,interactiblePtr,inventoryItemPtr,validCommands,validExits,validItems,validInteractibles,playerInventory);
+    cout << endl;
     // define what each command does
     switch(commandPtr->returnParameterType()){
     //One Word Commands:
@@ -430,6 +432,7 @@ int main(){
       //sleep - checks for certain room (triggers bad ending)
       if(commandPtr == sleep){
 	if (currentRoom == crew_room){
+	  cout << "--------------------------------------" << endl;
 	  cout <<"you drift to sleep in the familiar bed" << endl;
 	  cout <<"..." << endl;
 	  cout <<"the next thing you know, you are awoken by a violent crash." << endl;
@@ -445,6 +448,7 @@ int main(){
       }else if(commandPtr == cut){
 	if (currentRoom == lifeboat){
 	  if (vectorContains(knife,playerInventory)){
+	    cout << "--------------------------------------" << endl;
 	    cout << "you saw through the rope and the lifeboat splashes into the water." << endl;
 	    cout << "..." << endl;
 	    cout << "a few hours later the boat disappears over the horizon." << endl;
@@ -469,9 +473,10 @@ int main(){
 	for (auto it = validCommands.begin(); it != validCommands.end(); it++){
 	  cout << (*it)->printName << endl;
 	}
+	cout << endl;
 	//quit - ends game
       }else if(commandPtr == quit){
-
+	cout << "--------------------------------------" << endl;
 	cout << "Goodbye!" << endl;
 	cout << "--------------------------------------" << endl;
 	
@@ -491,6 +496,7 @@ int main(){
 	  frag4 = vectorContains(code_fragment4,playerInventory);
 	  
 	  if (frag1 and frag2 and frag3 and frag4){
+	    cout << "--------------------------------------" << endl;
 	    cout << "you unlock the controls by piecing together the code you gathered."<< endl;
 	    cout << "..."<< endl;
 	    cout << "you steer the ship away from the collision course it was on and towards the land on the map."<< endl;
@@ -503,8 +509,10 @@ int main(){
 	    running = false;
 	  } else if (frag1 or frag2 or frag3 or frag4) {
 	    cout << "You need a full code to unlock this!" << endl;
+	    cout << endl;
 	  } else {
 	    cout << "You need a code to unlock the controls" << endl;
+	    cout << endl;
 	  }
 	  
 	  frag1 = false;
@@ -523,8 +531,10 @@ int main(){
 	    cout << currentRoom->exits.at(exitPtr)->unlockMessage << endl;
 	    currentRoom->exits.at(exitPtr)->locked = false;
 	    currentRoom = currentRoom->exits.at(exitPtr);
+	    cout << endl;
 	  } else {
 	    cout << currentRoom->exits.at(exitPtr)->lockMessage << endl;
+	    cout << endl;
 	  }
 	} else {
 	  currentRoom = currentRoom->exits.at(exitPtr);
@@ -537,12 +547,14 @@ int main(){
 	cout << "You grab the " << itemPtr->printName << endl;
 	playerInventory.push_back(itemPtr);
 	currentRoom->items.erase(remove(currentRoom->items.begin(), currentRoom->items.end(),itemPtr),currentRoom->items.end());
+	cout << endl;
       }
       break;
     case 3:
       // inspect - takes interactible
       if(commandPtr == inspect){
 	cout << interactiblePtr->description << endl;
+	cout << endl;
       }
       break;
     case 4:
@@ -551,9 +563,58 @@ int main(){
 	cout << "You drop the " << inventoryItemPtr->printName << endl;
         currentRoom->items.push_back(inventoryItemPtr);
         playerInventory.erase(remove(playerInventory.begin(), playerInventory.end(),inventoryItemPtr),playerInventory.end());
+	cout << endl;
       }
       break;
     }
   }
+  // deletes class objects (not really necessary since program is ending anyway)
+  delete sleep;
+  delete cut; 
+  delete help;
+  delete quit;
+  delete inventory;
+  delete unlock;
+  delete go;
+  delete grab;
+  delete inspect;
+  delete drop;
+  delete winch;
+  delete knife;
+  delete wrench;
+  delete keyring;
+  delete keycard;
+  delete crowbar;
+  delete code_fragment1;
+  delete code_fragment2;
+  delete code_fragment3;
+  delete code_fragment4;
+  delete captains_key;
+  delete fwd_deck;
+  delete prt_deck;
+  delete upper_hall;
+  delete navigation;
+  delete captains_office;
+  delete control_room;
+  delete sbd_deck;
+  delete lifeboat;
+  delete rear_deck;
+  delete lower_hall1;
+  delete mechanic_room;
+  delete engine_access;
+  delete engine_room;
+  delete freezer;
+  delete cargo_hold;
+  delete lower_hall2;
+  delete crew_room;
+  delete mess_hall;
+  delete kitchen;
+  delete pantry;
+  delete lower_hall3;
+  delete chef_room;
+  delete captains_quarters;
+  delete bathroom;
+  delete engine_hallway;
+  delete screen;
 }
 
