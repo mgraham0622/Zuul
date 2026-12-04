@@ -34,9 +34,9 @@ Command& Command::operator=(const Command& source){
   if (this == &source){
     return *this;
   } else {
-    this->name = name;
-    this->parameterType = parameterType;
-    this->printName = printName;
+    this->name = source.name;
+    this->parameterType = source.parameterType;
+    this->printName = source.printName;
     return *this;
   }
 }

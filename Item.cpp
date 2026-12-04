@@ -30,9 +30,9 @@ Item& Item::operator=(const Item& source){
   if (this == &source){
     return *this;
   } else {
-    this->name = name;
-    this->description = description;
-    this->printName = printName;
+    this->name = source.name;
+    this->description = source.description;
+    this->printName = source.printName;
     return *this;
   }
 }
