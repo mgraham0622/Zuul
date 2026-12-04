@@ -8,8 +8,6 @@
 
   Last Worked On: 12/3/26
 */
-// include necessary libraries
-
 
 // main class definition
 class Command{
@@ -17,7 +15,7 @@ public:
   // public variables and their default values
   int parameterType = -1;
   const char* name = nullptr;
-  const char printName = nullptr;
+  const char* printName = nullptr;
   
   // public methods
 
@@ -27,7 +25,7 @@ public:
   // copy constructor (unnecessary), also creates the class object but with another class passed in
   Command(const Command& source);
   
-  // overloaded assignment operator (unnecessary since using pointers), makes = operator behave properly
+  // overloaded assignment operator (unnecessary since using class object pointers), makes = operator behave properly
   Command& operator=(const Command& source);
   
   // destructor, deletes all class data stored in the heap

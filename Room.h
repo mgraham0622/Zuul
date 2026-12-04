@@ -41,7 +41,7 @@ public:
   // copy constructor (unnecessary), also creates the class object but with another class passed in
   Room(const Room& source);
   
-  // overloaded assignment operator (unnecessary since using pointers), makes = operator behave properly
+  // overloaded assignment operator (unnecessary since using class object pointers), makes = operator behave properly
   Room& operator=(const Room& source);
   
   // destructor, deletes all class data stored in the heap

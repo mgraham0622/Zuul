@@ -6,8 +6,8 @@
   Last worked on: 12/3/26
  */
 
-// imports necessary libraries
-#include "Media.h"
+//Include header file
+#include "Room.h"
 
 // defines namespace
 using namespace std;
