@@ -8,6 +8,7 @@
   Walkthrough/instructions in README
 */
 
+// include required libraries
 #include <type_traits>
 #include <cstring>
 #include <cctype>
@@ -45,11 +46,14 @@ void strip(char (&input)[81]){
   strcpy(input,temp);
 }
 
+//function to check if an input name corresponds to a name of a class object or char* in a list of valid objects, and returns if it is or not and the actual object if it is
+//template allows different class types to be input
 template <typename object>
 bool isValid(const char* input,const vector<object*> &valid, object* &output){
   bool returnValue = false;
+  // check if type is char*
   if constexpr(is_same_v<object,char>){
-    // check if char arrays is valid
+    // check if char* is valid
     for (auto it = valid.begin(); it != valid.end(); it++){
       if(strcmp(*it,input) == 0){
 	returnValue = true;
@@ -57,6 +61,7 @@ bool isValid(const char* input,const vector<object*> &valid, object* &output){
       }
     }
   } else {
+    // check if class object is valid
     for (auto it = valid.begin(); it != valid.end(); it++){
       if(strcmp((*it)->name,input) == 0){
 	returnValue = true;
@@ -64,18 +69,23 @@ bool isValid(const char* input,const vector<object*> &valid, object* &output){
       }
     }
   }
+  // return true/false
   return returnValue;
 }
+// function to check if an class object or char* is in a vector
+// template allows different class types to be input
 template <typename object>
 bool vectorContains(const object* input,const vector<object*> &container){
   bool returnValue = false;
+  // check if type is char array/pointer
   if constexpr(is_same_v<object,char>){
-    // check if type is char array/pointer
+    // compare char pointers for equality
     for (auto it = container.begin(); it != container.end(); it++){
       if(strcmp(*it,input) == 0){
         returnValue = true;
       }
     }
+    // otherwise check if input points to the same thing as something in container
   } else {
     for (auto it = container.begin(); it != container.end(); it++){
       if((*it) == input){
@@ -83,20 +93,22 @@ bool vectorContains(const object* input,const vector<object*> &container){
       }
     }
   }
+  // return true/false
   return returnValue;
 }
 
 // function to get two word commands
 // take in pointer for each return type and vectors of valid options
 void getCommand(Command* &command, char* &direction, Item* &item, Interactible* &interactible, Item* &inventoryItem, const vector<Command*> &commands, const vector<char*> &directions, const vector<Item*> &items, const vector<Interactible*> &interactibles, const vector<Item*> &inventory){
+  // sets up variables
   bool noCommand = true;
   bool whitespaceCleared = false;
-  char prompt[24] = "What do you want to do?";
-  char what[7] = " What?";
   char invalid[34] = " is not a valid command/parameter";
   char first[81];
   char second[81];
   char ch1;
+
+  //loops until function gets a valid command
   while(noCommand){
     
     command = nullptr;
@@ -106,11 +118,13 @@ void getCommand(Command* &command, char* &direction, Item* &item, Interactible* 
     inventoryItem = nullptr;
 
     whitespaceCleared = false;
-    
-    cout << prompt << endl;
+
+    // cin gets the first word, check if first word is a valid command
+    cout << "What do you want to do?" << endl;
     cin >> first;
     strip(first);
 
+    // clears any whitespace before a potential second word
     while(!whitespaceCleared){
       if(cin.rdbuf()->in_avail() != 0){
 	ch1 = cin.peek();
@@ -123,16 +137,20 @@ void getCommand(Command* &command, char* &direction, Item* &item, Interactible* 
 	whitespaceCleared = true;
       }
     }
-    
+
+    // checks if there is a second word and takes it in if so, then resets command line
     if ((cin.rdbuf()->in_avail() != 0) and (isValid(first,commands,command))){
       cin >> second;
       strip(second);
       cin.ignore(99999,'\n');
+      // checks what type of 2nd word the valid command needs, assigns second word accordingly
       // 0 is nothing, 1 is normal char (direction), 2 is item, 3 is interaction, 4 is inventory item
       switch (command->returnParameterType()){
+	// command needs no second word, does returns just the command
       case 0:
 	noCommand = false;
 	break;
+	// second word is a direction, checks if valid, returns both command and direction if is
       case 1:
 	if (isValid(second, directions, direction)){
 	  noCommand = false;
@@ -140,6 +158,7 @@ void getCommand(Command* &command, char* &direction, Item* &item, Interactible* 
 	  cout << second << invalid << endl;
 	}
 	break;
+	// second word is an item, checks if valid, returns both command and item if is
       case 2:
 	if (isValid(second, items, item)){
 	  noCommand = false;
@@ -147,6 +166,7 @@ void getCommand(Command* &command, char* &direction, Item* &item, Interactible* 
 	  cout << second << invalid << endl;
 	}
 	break;
+	// second word is an interactible, checks if valid, returns both command and interactible if is
       case 3:
 	if (isValid(second, interactibles, interactible)){
 	  noCommand = false;
@@ -154,6 +174,7 @@ void getCommand(Command* &command, char* &direction, Item* &item, Interactible* 
 	  cout << second << invalid << endl;
 	}
 	break;
+	// second word is an inventory item, checks if valid, returns both command and item if is
       case 4:
 	if (isValid(second, inventory, inventoryItem)){
 	  noCommand = false;
@@ -162,12 +183,14 @@ void getCommand(Command* &command, char* &direction, Item* &item, Interactible* 
 	}
 	break;
       }
+      // if there is no second word, checks for a one word command and retuns it if there is one
     } else if (isValid(first,commands,command)){
       if (command->returnParameterType() == 0){
 	noCommand = false;
       } else {
-	cout << first << what << endl;
+	cout << first << " what?" << endl;
       }
+      // if command is invalid, clear buffer if there is a second word and print invalid message
     } else if (cin.rdbuf()->in_avail() != 0){
       cout << first << invalid << endl;
       cin.ignore(99999,'\n');
