@@ -31,7 +31,7 @@ void strip(char (&input)[81]){
   char temp[81] = "";
   int length;
   char ch1;
-
+  
   // gets length of the input carray
   length = strlen(input);
 
@@ -117,30 +117,26 @@ void getCommand(Command* &command, char* &direction, Item* &item, Interactible* 
     item = nullptr;
     interactible = nullptr;
     inventoryItem = nullptr;
-
+    
     whitespaceCleared = false;
-
+    
     // cin gets the first word, check if first word is a valid command
     cout << "What do you want to do?" << endl;
     cin >> first;
     strip(first);
-
+    
     // clears any whitespace before a potential second word
     while(!whitespaceCleared){
-      if(cin.rdbuf()->in_avail() != 0){
-	ch1 = cin.peek();
-	if(isspace(ch1)){
-	  cin.get();
-	} else {
-	  whitespaceCleared = true;
-	}
+      ch1 = cin.peek();
+      if(ch1 == ' ' or ch1 == '\t'){
+        cin.get();
       } else {
-	whitespaceCleared = true;
+        whitespaceCleared = true;
       }
     }
-
+    
     // checks if there is a second word and takes it in if so, then resets command line
-    if ((cin.rdbuf()->in_avail() != 0) and (isValid(first,commands,command))){
+    if ((cin.peek() != '\n') and (isValid(first,commands,command))){
       cin >> second;
       strip(second);
       cin.ignore(99999,'\n');
@@ -191,8 +187,9 @@ void getCommand(Command* &command, char* &direction, Item* &item, Interactible* 
       } else {
 	cout << first << " what?" << endl;
       }
+      cin.ignore(99999,'\n');
       // if command is invalid, clear buffer if there is a second word and print invalid message
-    } else if (cin.rdbuf()->in_avail() != 0){
+    } else if (cin.peek() != '\n'){
       cout << first << invalid << endl;
       cin.ignore(99999,'\n');
     } else {
@@ -202,7 +199,7 @@ void getCommand(Command* &command, char* &direction, Item* &item, Interactible* 
 }
 
 int main(){
-// sets up variables used for the main program logic
+  // sets up variables used for the main program logic
   vector<char*> validExits = {};
   vector<Item*> playerInventory = {};
   vector<Item*> validItems = {};
@@ -216,15 +213,15 @@ int main(){
   Item* itemPtr = nullptr;
   Interactible* interactiblePtr = nullptr;
   char* exitPtr = nullptr;
-
+  
   bool frag1 = false;
   bool frag2 = false;
   bool frag3 = false;
   bool frag4 = false;
-
-// Create class objects on heap (automatically deleted when main() ends)
   
-// define commands and add vectors of command pointers to rooms (thank god i can use string literals)
+  // Create class objects on heap (automatically deleted when main() ends)
+  
+  // define commands and add vectors of command pointers to rooms (thank god i can use string literals)
   Command* sleep = new Command("SLEEP",0, "Sleep");
   Command* cut = new Command("CUT",0, "Cut");
   Command* help = new Command("HELP",0, "Help");
@@ -235,8 +232,8 @@ int main(){
   Command* grab = new Command("GRAB",2, "Grab");
   Command* inspect = new Command("INSPECT",3, "Inspect");
   Command* drop = new Command("DROP",4, "Drop");
-
-// create items
+  
+  // create items
   Item* winch = new Item("WINCH","a heavy winch that can be used to wind rope","winch");
   Item* knife = new Item("KNIFE","a well-sharpened, serrated knife","knife");
   Item* wrench = new Item("WRENCH","a sturdy red wrench for unscrewing bolts","wrench");
@@ -249,7 +246,7 @@ int main(){
   Item* code_fragment4 = new Item("FLARE","a flare with a part of a code written on the side","flare");
   Item* captains_key = new Item("KEY","a small key that says \"captains quarters\"","key");
   
-// set up all rooms and their dialogue before main loop
+  // set up all rooms and their dialogue before main loop
   Room* fwd_deck = new Room("on the forward deck of a ship");
   Room* prt_deck = new Room("on the port deck of a ship");
   Room* upper_hall = new Room("in a hall on the upper part of a ship");        
@@ -275,14 +272,14 @@ int main(){
   Room* captains_quarters = new Room("in a tidy room with a captains hat on the bed");        
   Room* bathroom = new Room("in a small bathroom with things tossed everywhere");
   Room* engine_hallway = new Room("in a branching hallway. you hear a faint hum from the portside branch, and the creaking of wood from the starboard branch");
-
+  
   char fwd[8] = "FORWARD";
   char aft[4] = "AFT";
   char prt[5] = "PORT";
   char sbd[10] = "STARBOARD";
   char up[3] = "UP";
   char dwn[5] = "DOWN";
-
+  
   captains_office->exits = {{sbd,navigation}};
   fwd_deck->exits = {{prt,prt_deck},{sbd,sbd_deck}};
   prt_deck->exits = {{up,upper_hall},{aft,rear_deck},{fwd,fwd_deck}};
@@ -313,7 +310,7 @@ int main(){
   Interactible* screen = new Interactible("SCREEN","you see that the screen says: \n**Collision Imminent, T-8 Hours**", "Screen");
   navigation->addInteractible(screen);
 
-// set up each room's command* vector
+  // set up each room's command* vector
   fwd_deck->commands = {help,inventory,quit,go,grab,drop};
   prt_deck->commands = {help,inventory,quit,go,grab,drop};
   upper_hall->commands = {help,inventory,quit,go,grab,drop};
@@ -340,7 +337,7 @@ int main(){
   bathroom->commands = {help,inventory,quit,go,grab,drop};
   engine_hallway->commands = {help,inventory,quit,go,grab,drop};
 
-// add items to each room to start
+  // add items to each room to start
   captains_office->addItem(captains_key);
   cargo_hold->addItem(winch);
   kitchen->addItem(knife);
@@ -353,7 +350,7 @@ int main(){
   crew_room->addItem(code_fragment3);
   lifeboat->addItem(code_fragment4);
   
-// Lock certain rooms so they require certain items
+  // Lock certain rooms so they require certain items
   captains_quarters->lock(captains_key,"it seems this room needs a key to open","you unlock the captains room");
   lifeboat->lock(winch, "the boat is too far down to reach, it is suspended by thick rope","you use the winch to bring up the lifeboat");
   cargo_hold->lock(knife,"the doors are tied with a thick string", "you cut through the string and open the doors");
@@ -370,7 +367,7 @@ int main(){
   cout << "Type 'help' if you need help." << endl;
   cout << endl;
 
-// main loop
+  // main loop
   while (running){
 
     // reset command and second words
@@ -430,7 +427,7 @@ int main(){
     switch(commandPtr->returnParameterType()){
     //One Word Commands:
     case 0:
-    //sleep - checks for certain room (triggers bad ending)
+      //sleep - checks for certain room (triggers bad ending)
       if(commandPtr == sleep){
 	if (currentRoom == crew_room){
 	  cout <<"you drift to sleep in the familiar bed" << endl;
@@ -444,7 +441,7 @@ int main(){
 
 	  running = false;
 	}
-    //cut - checks for certain room and item (triggers neutral ending)
+	//cut - checks for certain room and item (triggers neutral ending)
       }else if(commandPtr == cut){
 	if (currentRoom == lifeboat){
 	  if (vectorContains(knife,playerInventory)){
@@ -462,7 +459,7 @@ int main(){
 	    cout << "You do not have anything to cut the rope with!" << endl;
 	  }
 	}
-    //help - prints objective and valid commands
+	//help - prints objective and valid commands
       }else if(commandPtr == help){
 	cout << "you are alone on a ship" << endl;
 	cout << "find a way off of it." << endl;
@@ -472,20 +469,20 @@ int main(){
 	for (auto it = validCommands.begin(); it != validCommands.end(); it++){
 	  cout << (*it)->printName << endl;
 	}
-    //quit - ends game
+	//quit - ends game
       }else if(commandPtr == quit){
 
 	cout << "Goodbye!" << endl;
 	cout << "--------------------------------------" << endl;
 	
 	running = false;
-    //inventory - prints inventory items
+	//inventory - prints inventory items
       }else if(commandPtr == inventory){
 	cout << "There Are " << playerInventory.size() << " items in your inventory."<< endl;
 	for (auto it = playerInventory.begin(); it != playerInventory.end(); it++){
           cout << (*it)->printName << ": " << (*it)->description << endl;
         }
-    //unlock - checks for certain room and 4 items (triggers good ending)
+	//unlock - checks for certain room and 4 items (triggers good ending)
       }else if(commandPtr == unlock){
 	if (currentRoom == control_room){
 	  frag1 = vectorContains(code_fragment1,playerInventory);
@@ -517,9 +514,9 @@ int main(){
 	}
       }
       break;
-    // 2 word commands:
+      // 2 word commands:
     case 1:
-    // go - takes direction - checks if room is unlocked, (if it is check for key and try to unlock/enter), moves into room. also prints lock and unlock messages if it is locked depending on if you have the key or not
+      // go - takes direction - checks if room is unlocked, (if it is check for key and try to unlock/enter), moves into room. also prints lock and unlock messages if it is locked depending on if you have the key or not
       if(commandPtr == go){
 	if (currentRoom->exits.at(exitPtr)->locked){
 	  if(vectorContains(currentRoom->exits.at(exitPtr)->key,playerInventory)){
@@ -535,7 +532,7 @@ int main(){
       }
       break;
     case 2:
-    // grab - takes room item, turns to inventory item
+      // grab - takes room item, turns to inventory item
       if(commandPtr == grab){
 	cout << "You grab the " << itemPtr->printName << endl;
 	playerInventory.push_back(itemPtr);
@@ -543,13 +540,13 @@ int main(){
       }
       break;
     case 3:
-    // inspect - takes interactible
+      // inspect - takes interactible
       if(commandPtr == inspect){
 	cout << interactiblePtr->description << endl;
       }
       break;
     case 4:
-    // drop - takes inventory item, leaves as room item
+      // drop - takes inventory item, leaves as room item
       if (commandPtr == drop){
 	cout << "You drop the " << inventoryItemPtr->printName << endl;
         currentRoom->items.push_back(inventoryItemPtr);
