@@ -1,5 +1,5 @@
 /*
-  This is a header file for a Item class containing several different values
+  This is a C++ file for a Item class containing several different values
   
   Created by Matthew G
 
