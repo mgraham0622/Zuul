@@ -3,7 +3,7 @@
   
   Created By: Matthew Graham
   
-  Last Worked On: 12/2/26
+  Last Worked On: 12/3/26
 
   Walkthrough/instructions in README
 */
@@ -17,6 +17,7 @@
 #include <iostream>
 #include <algorithm>
 
+// include custom classes
 #include "Room.h"
 #include "Item.h"
 #include "Command.h"

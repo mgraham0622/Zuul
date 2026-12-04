@@ -2,11 +2,11 @@
 #define ROOM_HEADER
 
 /*
-  This is a header file for a printable parent media class with accesible title and year values
+  This is a header file for a Room class containing several different variables
   
   Created by Matthew G
 
-  Last Worked On: 11/19/26
+  Last Worked On: 12/3/26
 */
 
 // imports libraries needed
@@ -35,7 +35,7 @@ public:
   
   // public methods
 
-  // constructor, creates class object when description passed it
+  // constructor, creates class object when description passed to it
   Room(const char* description); 
   
   // copy constructor (unnecessary), also creates the class object but with another class passed in
