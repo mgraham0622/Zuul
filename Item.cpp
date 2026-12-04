@@ -33,6 +33,7 @@ Item& Item::operator=(const Item& source){
     this->name = name;
     this->description = description;
     this->printName = printName;
+    return *this;
   }
 }
 

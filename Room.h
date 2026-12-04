@@ -27,7 +27,6 @@ public:
   const char* lockMessage = nullptr;
   const char* unlockMessage = nullptr;
   Item* key = nullptr;
-  bool hasInteractible = false;
   std::vector<Item*> items = {};
   std::map<char*, Room*> exits= {};
   std::vector<Interactible*> interactibles = {};

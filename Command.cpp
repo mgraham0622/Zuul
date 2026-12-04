@@ -37,6 +37,7 @@ Command& Command::operator=(const Command& source){
     this->name = name;
     this->parameterType = parameterType;
     this->printName = printName;
+    return *this;
   }
 }
 
@@ -44,6 +45,6 @@ Command& Command::operator=(const Command& source){
 Command::~Command(){}
 
 // returns what class type the command accepts
-Command::returnParameterType(){
-  return parameterTypel
+int Command::returnParameterType(){
+  return parameterType;
 }

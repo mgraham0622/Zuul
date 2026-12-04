@@ -204,7 +204,7 @@ void getCommand(Command* &command, char* &direction, Item* &item, Interactible* 
 int main(){
 // sets up variables used for the main program logic
   vector<char*> validExits = {};
-  vector<Item*> inventory = {};
+  vector<Item*> playerInventory = {};
   vector<Item*> validItems = {};
   vector<Interactible*> validInteractibles = {};
   vector<Command*> validCommands = {};
@@ -425,7 +425,7 @@ int main(){
     }
 
     // get commands
-    getCommand(commandPtr,exitPtr,itemPtr,interactiblePtr,inventoryItemPtr,validCommands,validExits,validItems,validInteractibles,inventory);
+    getCommand(commandPtr,exitPtr,itemPtr,interactiblePtr,inventoryItemPtr,validCommands,validExits,validItems,validInteractibles,playerInventory);
     // define what each command does
     switch(commandPtr->returnParameterType()){
     //One Word Commands:
@@ -447,7 +447,7 @@ int main(){
     //cut - checks for certain room and item (triggers neutral ending)
       }else if(commandPtr == cut){
 	if (currentRoom == lifeboat){
-	  if (vectorContains(knife,inventory)){
+	  if (vectorContains(knife,playerInventory)){
 	    cout << "you saw through the rope and the lifeboat splashes into the water." << endl;
 	    cout << "..." << endl;
 	    cout << "a few hours later the boat disappears over the horizon." << endl;
@@ -481,38 +481,40 @@ int main(){
 	running = false;
     //inventory - prints inventory items
       }else if(commandPtr == inventory){
-	cout << "There Are " << inventory.size() << " items in your inventory."<< endl;
-	for (auto it = inventory.begin(); it != inventory.end(); it++){
+	cout << "There Are " << playerInventory.size() << " items in your inventory."<< endl;
+	for (auto it = playerInventory.begin(); it != playerInventory.end(); it++){
           cout << (*it)->printName << ": " << (*it)->description << endl;
         }
     //unlock - checks for certain room and 4 items (triggers good ending)
       }else if(commandPtr == unlock){
-	frag1 = vectorContains(code_fragment1,inventory);
-	frag2 = vectorContains(code_fragment2,inventory);
-	frag3 = vectorContains(code_fragment3,inventory);
-	frag4 = vectorContains(code_fragment4,inventory);
-
-	if (frag1 and frag2 and frag3 and frag4){
-	  cout << "you unlock the controls by piecing together the code you gathered."<< endl;
-	  cout << "..."<< endl;
-	  cout << "you steer the ship away from the collision course it was on and towards the land on the map."<< endl;
-	  cout << "..."<< endl;
-	  cout << "several hours later, you arrive at the shore."<< endl;
-	  cout << "..."<< endl;
-	  cout << "(Good Ending)"<< endl;
-	  cout << "--------------------------------------"<< endl;
+	if (currentRoom == control_room){
+	  frag1 = vectorContains(code_fragment1,playerInventory);
+	  frag2 = vectorContains(code_fragment2,playerInventory);
+	  frag3 = vectorContains(code_fragment3,playerInventory);
+	  frag4 = vectorContains(code_fragment4,playerInventory);
 	  
-	  running = false;
-	} else if (frag1 or frag2 or frag3 or frag4) {
-	  cout << "You need a full code to unlock this!" << endl;
-	} else {
-	  cout << "You need a code to unlock the controls" << endl;
+	  if (frag1 and frag2 and frag3 and frag4){
+	    cout << "you unlock the controls by piecing together the code you gathered."<< endl;
+	    cout << "..."<< endl;
+	    cout << "you steer the ship away from the collision course it was on and towards the land on the map."<< endl;
+	    cout << "..."<< endl;
+	    cout << "several hours later, you arrive at the shore."<< endl;
+	    cout << "..."<< endl;
+	    cout << "(Good Ending)"<< endl;
+	    cout << "--------------------------------------"<< endl;
+	    
+	    running = false;
+	  } else if (frag1 or frag2 or frag3 or frag4) {
+	    cout << "You need a full code to unlock this!" << endl;
+	  } else {
+	    cout << "You need a code to unlock the controls" << endl;
+	  }
+	  
+	  frag1 = false;
+	  frag2 = false;
+	  frag3 = false;
+	  frag4 = false;
 	}
-	
-	frag1 = false;
-	frag2 = false;
-	frag3 = false;
-	frag4 = false;
       }
       break;
     // 2 word commands:
@@ -520,7 +522,7 @@ int main(){
     // go - takes direction - checks if room is unlocked, (if it is check for key and try to unlock/enter), moves into room. also prints lock and unlock messages if it is locked depending on if you have the key or not
       if(commandPtr == go){
 	if (currentRoom->exits.at(exitPtr)->locked){
-	  if(vectorContains(currentRoom->exits.at(exitPtr)->key,inventory)){
+	  if(vectorContains(currentRoom->exits.at(exitPtr)->key,playerInventory)){
 	    cout << currentRoom->exits.at(exitPtr)->unlockMessage << endl;
 	    currentRoom->exits.at(exitPtr)->locked = false;
 	    currentRoom = currentRoom->exits.at(exitPtr);
@@ -536,7 +538,7 @@ int main(){
     // grab - takes room item, turns to inventory item
       if(commandPtr == grab){
 	cout << "You grab the " << itemPtr->printName << endl;
-	inventory.push_back(itemPtr);
+	playerInventory.push_back(itemPtr);
 	currentRoom->items.erase(remove(currentRoom->items.begin(), currentRoom->items.end(),itemPtr),currentRoom->items.end());
       }
       break;
@@ -551,47 +553,10 @@ int main(){
       if (commandPtr == drop){
 	cout << "You drop the " << inventoryItemPtr->printName << endl;
         currentRoom->items.push_back(inventoryItemPtr);
-        inventory.erase(remove(inventory.begin(), inventory.end(),inventoryItemPtr),inventory.end());
+        playerInventory.erase(remove(playerInventory.begin(), playerInventory.end(),inventoryItemPtr),playerInventory.end());
       }
       break;
     }
   }
 }
-// Room class needs:
-/*
-  constructor(const char* description)
-  public .description const char*
-  public .locked boolean flag
-  public .lockMessage const char*
-  public .unlockMessage const char*
-  public .key Item*
-  public .hasIteractible boolean flag
-  public .hasItem boolean flag
-  public .items item vector
-  public .exits map (char* key, Room* value)
-  public .interactibles Interactible* vector
-  public .commands Command vector
-  .addItem(Item* item) method
-  .lock(Item* key, const char* lockMessage, const chat* unlockMessage) method
-*/
-// Item class needs:
-/*
-  constructor(const char* name,const char* description,const char* printName)
-  public .name (const char*)
-  public .description (const char*)
-  public .printName(const char*)
-*/
-// Command class needs;
-/*
-  constructor(const char* name, int parameterType, const char* printName)
-  public .name (const char*) (all caps)
-  .returnParameterType() method
-  public .printName (const char*)
-*/
-// Interactible class needs:
-/*
-  constructor(const char* name,const char* description, const char* printName)
-  public .description (const char*)
-  public .name (const char*)
-  public .printName (const char*)
-*/
+

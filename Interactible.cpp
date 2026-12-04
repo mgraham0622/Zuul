@@ -5,6 +5,7 @@
 
   Last Worked On: 12/3/26
 */
+
 //Include header file
 #include "Interactible.h"
 
@@ -33,6 +34,7 @@ Interactible& Interactible::operator=(const Interactible& source){
     this->name = name;
     this->description = description;
     this->printName = printName;
+    return *this;
   }
 }
 

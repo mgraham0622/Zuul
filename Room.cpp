@@ -6,15 +6,16 @@
   Last worked on: 12/3/26
  */
 
-//Include header file
+//Include header file and required libraries
 #include "Room.h"
+#include <iostream>
 
 // defines namespace
 using namespace std;
 
 // constructor, creates class object when description passed to it
 Room::Room(const char* description){
-  this->description = description
+  this->description = description;
 }
 
 // copy constructor (unnecessary), also creates the class object but with another class passed in
@@ -24,7 +25,6 @@ Room::Room(const Room& source){
   this->lockMessage = source.lockMessage;
   this->unlockMessage = source.unlockMessage;
   this->key = source.key;
-  this->hasInteractible = source.hasInteractible;
   this->items = source.items;
   this->exits = source.exits;
   this->interactibles = source.interactibles;
@@ -41,11 +41,11 @@ Room& Room::operator=(const Room& source){
     this->lockMessage = source.lockMessage;
     this->unlockMessage = source.unlockMessage;
     this->key = source.key;
-    this->hasInteractible = source.hasInteractible;
     this->items = source.items;
     this->exits = source.exits;
     this->interactibles = source.interactibles;
     this->commands = source.commands;
+    return *this;
   }
 }
 
@@ -55,7 +55,7 @@ Room::~Room(){}
 // functions to add things to room
 
 // defines function to lock a room
-Room::lock(Item* key, const char* lockMessage, const char* unlockMessage){
+void Room::lock(Item* key, const char* lockMessage, const char* unlockMessage){
   this->locked = true;
   this->key = key;
   this->lockMessage = lockMessage;
@@ -63,14 +63,11 @@ Room::lock(Item* key, const char* lockMessage, const char* unlockMessage){
 }
 
 // defines function to add an item to a room
-Room::addItem(Item* item){
-  this->hasItem = true;
+void Room::addItem(Item* item){
   this->items.push_back(item);
-  cout << "You drop the " << item << endl;
 }
 
 // defines function to add an interactible to a room
-Room::addInteractible(Interactible* interactible){
-  this->hasInteractibles = true;
+void Room::addInteractible(Interactible* interactible){
   this->interactibles.push_back(interactible);
 }
